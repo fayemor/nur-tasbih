@@ -27,6 +27,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; margin: 0; }
 body {
+  touch-action: pan-y;
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   background: var(--page);
   color: var(--text);
@@ -93,16 +94,16 @@ button { cursor: pointer; }
   overflow-y: auto;
 }
 .view.on { display: flex; }
-#view-tasbih { overflow: hidden; }
+#view-tasbih { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; touch-action: pan-y; padding-bottom: calc(85px + env(safe-area-inset-bottom)); }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; }
 .dua-card { padding: 12px 14px; }
 .dua-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .dua-head h2 { margin: 0; font-size: 0.95rem; font-weight: 700; }
-.mini-tools { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.mini-tools { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin: 6px 0 2px; }
 .chip { border: 1px solid var(--border); background: none; border-radius: 999px; font-size: 0.68rem; padding: 3px 9px; color: var(--text2); }
 .chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-.arabic { font-family: 'Amiri', 'Scheherazade New', serif; font-size: var(--arabic-size); line-height: 2.2; margin: 2px 0; text-align: center; max-height: 9.5rem; overflow-y: auto; }
+.arabic { font-family: 'Amiri', 'Scheherazade New', serif; font-size: var(--arabic-size); line-height: 2.2; margin: 2px 0; padding: 0 2px; text-align: center; max-height: min(38dvh, 20rem); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
 .arabic:empty { display: none; }
 .phon { margin: 0; font-size: 0.8rem; font-style: italic; color: var(--text2); text-align: center; }
 .trad { margin: 4px 0 0; font-size: 0.82rem; color: var(--text2); text-align: center; }
@@ -113,7 +114,7 @@ button { cursor: pointer; }
 
 .counter { text-align: center; font-size: 3.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); }
 
-.track { position: relative; flex: 1; min-height: 180px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 20px; }
+.track { position: relative; flex: 1 0 240px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 20px; }
 .track::before, .track::after { content: ""; position: absolute; left: 0; right: 0; height: 36px; z-index: 2; pointer-events: none; }
 .track::before { top: 0; background: linear-gradient(var(--bg), transparent); }
 .track::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
@@ -147,7 +148,11 @@ button { cursor: pointer; }
 }
 .bead.imam::after { top: 7px; left: 9px; width: 8px; height: 14px; }
 
-.toolbar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.toolbar { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+.tool-row { display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: nowrap; }
+.tool-row .tool { white-space: nowrap; }
+.tool.icon { padding: 7px 9px; display: grid; place-items: center; }
+#matBtn, #resetBtn { flex: 1; padding: 10px 11px; }
 .tool, .goal select { border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 7px 11px; font-size: 0.74rem; font-weight: 500; }
 .tool[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: var(--halo); }
 .tool.wide { width: 100%; padding: 11px; font-size: 0.85rem; margin-top: 8px; }
@@ -193,3 +198,19 @@ dialog textarea[lang="ar"] { font-family: 'Amiri', serif; font-size: 1.3rem; }
 .install-text { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.72rem; color: var(--text2); line-height: 1.35; }
 .install-text b { font-size: 0.85rem; color: var(--text); }
 .install .icon-btn { width: 30px; height: 30px; font-size: 1.1rem; flex-shrink: 0; }
+
+.icon-btn.small { width: 32px; height: 32px; flex-shrink: 0; }
+#chevron { transition: transform 0.25s; }
+.dua-card.collapsed #chevron { transform: rotate(180deg); }
+.dua-card.collapsed .dua-head h2 { font-size: 0.9rem; }
+.merit { margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 6px; font-size: 0.78rem; color: var(--text2); }
+.merit[hidden] { display: none; }
+.merit summary { cursor: pointer; font-weight: 600; color: var(--accent); list-style: none; }
+.merit summary::-webkit-details-marker { display: none; }
+.merit summary::after { content: " ▾"; }
+.merit[open] summary::after { content: " ▴"; }
+.merit p { margin: 6px 0 4px; }
+.merit ul { margin: 4px 0 0; padding-left: 18px; }
+.merit li { margin-bottom: 3px; }
+.list .tips { display: block; margin-top: 3px; color: var(--text2); font-size: 0.72rem; }
+.goal select { max-width: 130px; }

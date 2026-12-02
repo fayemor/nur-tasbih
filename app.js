@@ -8,9 +8,14 @@ const DUAS = [
   { id: 'lailaha', cat: 'dhikr', title: 'La ilaha illallah', ar: 'لَا إِلَٰهَ إِلَّا ٱللَّٰهُ', ph: 'Lâ ilâha illa Llâh', fr: "Il n'y a de divinité digne d'adoration qu'Allah.", src: 'Le meilleur dhikr selon un hadith rapporté par Tirmidhi.', goal: 100 },
   { id: 'hawqala', cat: 'dhikr', title: 'Hawqala', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّٰهِ', ph: 'Lâ hawla wa lâ qouwwata illâ bi-Llâh', fr: "Il n'y a de force ni de puissance qu'en Allah.", src: 'Appelée « un trésor du Paradis » (Bukhari et Muslim).', goal: 100 },
   { id: 'bihamdihi', cat: 'dhikr', title: 'SubhanAllah wa bihamdihi', ar: 'سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ', ph: 'Soubhâna Llâhi wa bi-hamdih', fr: 'Gloire à Allah et par Sa louange.', src: 'Hadith rapporté par Bukhari et Muslim.', goal: 100 },
+  { id: 'salat-nur', cat: 'salat', title: 'Salat an-Nûr adh-Dhâtî', ar: 'اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ، النُّورِ الذَّاتِي وَالسِّرِّ السَّارِي فِي سَائِرِ الأَسْمَاءِ وَالصِّفَاتِ', ph: "Allâhoumma salli wa sallim wa bârik ʿalâ Sayyidinâ Mouhammadin, an-Noûriz-Zâtî was-Sirris-Sârî fî sâ'iril-Asmâ'i was-Sifât", fr: "Ô Allah, prie, salue et bénis notre maître Muhammad, la Lumière essentielle et le Secret qui circule dans l'ensemble des Noms et des Attributs.", src: "Recommandations de wird transmises dans la pratique soufie ; ce ne sont pas des règles fixées par un hadith.", tips: ["Wird quotidien recommandé : 100 fois par jour (idéalement 20 fois après chacune des 5 prières, environ 10 minutes).", "3 fois après le Fajr : minimum rapide pour la protection du jour.", "41 fois par jour : rythme léger pour la paix du cœur et l'ouverture (rizq).", "500 fois par jour : usage ponctuel pour une épreuve ou un besoin urgent (100 fois après chaque prière)."], goal: 100 },
   { id: 'salat-courte', cat: 'salat', title: 'Salat courte sur le Prophète ﷺ', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', ph: 'Allâhoumma salli ʿalâ Mouhammad', fr: 'Ô Allah, prie sur Muhammad.', src: "Quiconque prie sur moi une fois, Allah priera sur lui dix fois (Muslim).", goal: 100 },
-  { id: 'salat-ibrahimiyya', cat: 'salat', title: 'Salat Ibrahimiyya', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ', ph: 'Allâhoumma salli ʿalâ Mouhammadin wa ʿalâ âli Mouhammad, kamâ sallayta ʿalâ Ibrâhîma wa ʿalâ âli Ibrâhîm, innaka Hamîdoun Majîd', fr: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur Ibrahim et sur la famille d'Ibrahim. Tu es Digne de louange et de gloire.", src: 'Formule enseignée par le Prophète ﷺ, récitée dans la prière (Bukhari).', goal: 10 },
+  { id: 'salat-ibrahimiyya', cat: 'salat', title: 'Salat Ibrahimiyya', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ', ph: 'Allâhoumma salli ʿalâ Mouhammadin wa ʿalâ âli Mouhammad, kamâ sallayta ʿalâ Ibrâhîma wa ʿalâ âli Ibrâhîm, innaka Hamîdoun Majîd', fr: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur Ibrahim et sur la famille d'Ibrahim. Tu es Digne de louange et de gloire.", src: 'Formule complète enseignée par le Prophète ﷺ à ses compagnons (Bukhari et Muslim).', tips: ['Elle se récite aussi dans le tachahhoud de la prière.', 'Objectif par défaut : 100 fois.'], goal: 100 },
   { id: 'salat-fatih', cat: 'salat', title: 'Salat al-Fatih', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ ٱلْفَاتِحِ لِمَا أُغْلِقَ، وَٱلْخَاتِمِ لِمَا سَبَقَ، نَاصِرِ ٱلْحَقِّ بِٱلْحَقِّ، وَٱلْهَادِي إِلَىٰ صِرَاطِكَ ٱلْمُسْتَقِيمِ، وَعَلَىٰ آلِهِ حَقَّ قَدْرِهِ وَمِقْدَارِهِ ٱلْعَظِيمِ', ph: "Allâhoumma salli ʿalâ sayyidinâ Mouhammadin il-Fâtihi limâ oughliq, wal-khâtimi limâ sabaq, nâsiril-haqqi bil-haqq, wal-hâdî ilâ sirâtikal-moustaqîm, wa ʿalâ âlihi haqqa qadrihi wa miqdârihil-ʿazîm", fr: "Ô Allah, prie sur notre maître Muhammad, celui qui ouvre ce qui était fermé et scelle ce qui a précédé, qui soutient la vérité par la vérité et guide vers Ton chemin droit, ainsi que sur sa famille, à la mesure de son rang et de sa grandeur.", src: 'Formule de salat transmise dans la tradition soufie.', goal: 100 },
+  { id: 'salat-nariyah', cat: 'salat', title: 'Salat an-Nâriyah (at-Tafrijiyya)', ar: 'اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَىٰ سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ، وَتَنْفَرِجُ بِهِ الْكُرَبُ، وَتُقْضَىٰ بِهِ الْحَوَائِجُ، وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ، وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ، وَعَلَىٰ آلِهِ وَصَحْبِهِ فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ', ph: "Allâhoumma salli salâtan kâmilatan wa sallim salâman tâmman ʿalâ sayyidinâ Mouhammadinil-ladhî tanhallou bihil-ʿouqad, wa tanfariju bihil-kourab, wa touqdâ bihil-hawâ'ij, wa tounâlou bihir-raghâ'ibou wa housnoul-khawâtim, wa youstasqal-ghamâmou bi-wajhihil-karîm, wa ʿalâ âlihi wa sahbihi fî koulli lamhatin wa nafasin bi-ʿadadi koulli maʿloumin laka", fr: "Ô Allah, prie d'une prière parfaite et salue d'un salut complet notre maître Muhammad, par qui se dénouent les nœuds, se dissipent les peines, s'accomplissent les besoins, s'obtiennent les désirs et les belles fins, et par le noble visage de qui l'on demande la pluie aux nuages ; ainsi que sur sa famille et ses compagnons, à chaque instant et à chaque souffle, autant que tout ce que Tu connais.", src: "Formule transmise dans la tradition soufie ; elle est recommandée pour dissiper les soucis et obtenir l'exaucement des besoins.", tips: ["41 fois : rythme courant.", "4444 fois : récitation ponctuelle pour une grande nécessité, selon la tradition (utilisez « Personnalisé… » pour fixer cet objectif)."], goal: 41 },
+  { id: 'salat-munjiyah', cat: 'salat', title: 'Salat al-Munjiyah (Tunjîna)', ar: 'اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِينَا بِهَا مِنْ جَمِيعِ الْأَهْوَالِ وَالْآفَاتِ، وَتَقْضِي لَنَا بِهَا جَمِيعَ الْحَاجَاتِ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيعِ السَّيِّئَاتِ، وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ، وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ', ph: "Allâhoumma salli ʿalâ sayyidinâ Mouhammadin salâtan tounjînâ bihâ min jamîʿil-ahwâli wal-âfât, wa taqdî lanâ bihâ jamîʿal-hâjât, wa touttahhirounâ bihâ min jamîʿis-sayyi'ât, wa tarfaʿounâ bihâ ʿindaka aʿlad-darajât, wa touballighounâ bihâ aqsal-ghâyâti min jamîʿil-khayrâti fil-hayâti wa baʿdal-mamât", fr: "Ô Allah, prie sur notre maître Muhammad d'une prière par laquelle Tu nous sauves de toutes les frayeurs et calamités, Tu nous accordes tous nos besoins, Tu nous purifies de tous les péchés, Tu nous élèves auprès de Toi aux plus hauts degrés et Tu nous fais atteindre le but ultime de tous les biens, dans cette vie et après la mort.", src: "Formule transmise dans la tradition soufie ; elle est recommandée pour la délivrance et la protection dans les épreuves.", tips: ["Objectif par défaut : 100 fois."], goal: 100 },
+  { id: 'salat-tibb', cat: 'salat', title: 'Salat Tibb al-Qulûb', ar: 'اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ طِبِّ الْقُلُوبِ وَدَوَائِهَا، وَعَافِيَةِ الْأَبْدَانِ وَشِفَائِهَا، وَنُورِ الْأَبْصَارِ وَضِيَائِهَا، وَعَلَىٰ آلِهِ وَصَحْبِهِ وَسَلِّمْ', ph: "Allâhoumma salli ʿalâ sayyidinâ Mouhammadin tibbil-qouloûbi wa dawâ'ihâ, wa ʿâfiyatil-abdâni wa shifâ'ihâ, wa noûril-abṣâri wa diyâ'ihâ, wa ʿalâ âlihi wa sahbihi wa sallim", fr: "Ô Allah, prie sur notre maître Muhammad, remède des cœurs et leur guérison, santé des corps et leur rétablissement, lumière des regards et leur clarté, ainsi que sur sa famille et ses compagnons, et accorde-leur le salut.", src: "Formule transmise dans la tradition soufie ; elle est recommandée pour la médecine et la lumière des cœurs.", tips: ["Objectif par défaut : 100 fois."], goal: 100 },
+  { id: 'salat-ummi', cat: 'salat', title: 'Salat al-Ummî', ar: 'اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَىٰ آلِهِ وَصَحْبِهِ وَسَلِّمْ', ph: "Allâhoumma salli ʿalâ Sayyidinâ Mouhammadin-in-Nabiyyil-Oummiyyi wa ʿalâ âlihi wa sahbihi wa sallim", fr: "Ô Allah, prie sur notre maître Muhammad, le Prophète illettré, ainsi que sur sa famille et ses compagnons, et accorde-leur le salut.", src: "Pratique du vendredi après la prière de l'après-midi. Le hadith qui la rapporte est jugé faible par plusieurs savants ; elle reste une prière sur le Prophète ﷺ, louable en elle-même.", tips: ["80 fois le vendredi.", "100 fois les autres jours."], goal: 80 },
   { id: 'ayat-kursi', cat: 'wird', title: 'Ayat al-Kursi', ar: 'ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ', ph: "Allâhou lâ ilâha illâ houwa, al-Hayyou al-Qayyoûm, lâ ta'khoudhouhou sinatoun wa lâ nawm, lahou mâ fis-samâwâti wa mâ fil-ard...", fr: "Allah ! Il n'y a de divinité que Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui appartient ce qui est dans les cieux et sur la terre... Il est le Très Haut, le Très Grand.", src: 'Sourate Al-Baqara, verset 255. Protection recommandée matin, soir et après la prière.', goal: 1 },
   { id: 'ikhlas', cat: 'wird', title: 'Sourate Al-Ikhlas', ar: 'قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝ ٱللَّهُ ٱلصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ', ph: "Qoul houwa Llâhou ahad. Allâhou-s-samad. Lam yalid wa lam youlad. Wa lam yakoun lahou koufouwan ahad.", fr: "Dis : « Il est Allah, Unique. Allah, le Seul à être imploré. Il n'a pas engendré et n'a pas été engendré. Et nul n'est égal à Lui. »", src: 'Sourate 112. À réciter trois fois matin et soir (Abu Dawud, Tirmidhi).', goal: 3 },
   { id: 'hasbiyallah', cat: 'wird', title: 'Hasbiyallah', ar: 'حَسْبِىَ ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ', ph: "Hasbiya Llâhou lâ ilâha illâ houwa, ʿalayhi tawakkaltou wa houwa Rabbou-l-ʿarshi-l-ʿazîm", fr: "Allah me suffit. Il n'y a de divinité que Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.", src: 'Coran 9:129. Rapportée pour le matin et le soir (Abu Dawud).', goal: 7 },
@@ -25,7 +30,7 @@ const STORAGE_KEY = 'nur-tasbih-v1';
 const SLOT = 64;
 const SWIPE = 35;
 
-const state = { theme: 'light', sound: true, vib: true, mat: 0, goal: 33, cur: 'subhanallah', count: 0, ph: true, fr: true, ar: 1.8, days: {}, total: 0, custom: [] };
+const state = { theme: 'light', sound: true, vib: true, mat: 0, goal: 33, cur: 'subhanallah', count: 0, ph: true, fr: true, ar: 1.8, cardOpen: true, days: {}, total: 0, custom: [] };
 let category = 'all';
 
 try { Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (e) { /* stockage indisponible */ }
@@ -116,6 +121,15 @@ function renderCard() {
   $('#togPh').setAttribute('aria-pressed', state.ph);
   $('#togFr').setAttribute('aria-pressed', state.fr);
   document.documentElement.style.setProperty('--arabic-size', state.ar + 'rem');
+  const tips = Array.isArray(d.tips) ? d.tips : [];
+  const list = $('#duaTips');
+  list.innerHTML = '';
+  tips.forEach((tip) => { const li = document.createElement('li'); li.textContent = tip; list.appendChild(li); });
+  $('#duaSrc').textContent = d.src || '';
+  $('#duaMerit').hidden = !d.src && !tips.length;
+  $('#duaBody').hidden = !state.cardOpen;
+  $('#duaCard').classList.toggle('collapsed', !state.cardOpen);
+  $('#cardToggle').setAttribute('aria-expanded', state.cardOpen);
 }
 
 function renderCounter() {
@@ -125,8 +139,28 @@ function renderCounter() {
   $('#barFill').style.width = goal ? Math.min(100, (state.count / goal) * 100) + '%' : '0%';
 }
 
+const PRESET_GOALS = [33, 99, 100, 1000, 0];
+function renderGoalSelect() {
+  const select = $('#goalSel');
+  const customOption = select.querySelector('option[value="custom"]');
+  if (PRESET_GOALS.includes(state.goal)) {
+    customOption.textContent = 'Personnalisé…';
+    select.value = String(state.goal);
+  } else {
+    customOption.textContent = state.goal + ' (perso)';
+    select.value = 'custom';
+  }
+}
+function openGoalDialog() {
+  const input = $('#goalInput');
+  input.value = state.goal > 0 ? state.goal : '';
+  $('#goalDlg').showModal();
+  input.focus();
+  input.select();
+}
+
 function renderToolbar() {
-  $('#goalSel').value = String(state.goal);
+  renderGoalSelect();
   $('#soundBtn').setAttribute('aria-pressed', state.sound);
   $('#vibBtn').setAttribute('aria-pressed', state.vib);
   $('#matName').textContent = MATERIALS[state.mat];
@@ -185,6 +219,7 @@ function release(e) {
 track.addEventListener('pointerup', release);
 track.addEventListener('pointercancel', release);
 window.addEventListener('resize', renderBeads);
+if ('ResizeObserver' in window) { new ResizeObserver(() => { if (!busy && !dragging) renderBeads(); }).observe(track); }
 
 /* ---------- Dialogues ---------- */
 function confirmAction(text, onYes) {
@@ -230,6 +265,12 @@ function renderList() {
     const small = document.createElement('small');
     small.textContent = (d.src || 'Invocation personnelle') + ' · Objectif ' + (d.goal || '∞');
     b.append(title, small);
+    if (Array.isArray(d.tips) && d.tips.length) {
+      const tips = document.createElement('small');
+      tips.className = 'tips';
+      tips.textContent = d.tips.join(' · ');
+      b.appendChild(tips);
+    }
     if (d.ar) {
       const ar = document.createElement('span');
       ar.className = 'ar-preview';
@@ -287,7 +328,29 @@ $('#togPh').onclick = () => { state.ph = !state.ph; renderCard(); save(); };
 $('#togFr').onclick = () => { state.fr = !state.fr; renderCard(); save(); };
 $('#arMinus').onclick = () => { state.ar = Math.max(1.2, +(state.ar - 0.2).toFixed(1)); renderCard(); save(); };
 $('#arPlus').onclick = () => { state.ar = Math.min(3, +(state.ar + 0.2).toFixed(1)); renderCard(); save(); };
-$('#goalSel').onchange = (e) => { state.goal = parseInt(e.target.value, 10); renderCounter(); renderBeads(); save(); };
+$('#goalSel').onchange = (e) => {
+  if (e.target.value === 'custom') { renderGoalSelect(); openGoalDialog(); return; }
+  state.goal = parseInt(e.target.value, 10);
+  renderGoalSelect();
+  renderCounter();
+  renderBeads();
+  save();
+};
+$('#goalEdit').onclick = openGoalDialog;
+$('#goalCancel').onclick = () => $('#goalDlg').close();
+$('#goalForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const value = parseInt($('#goalInput').value, 10);
+  if (!(value >= 1 && value <= 100000)) { toast('Entrez un nombre entre 1 et 100000'); return; }
+  state.goal = value;
+  $('#goalDlg').close();
+  renderGoalSelect();
+  renderCounter();
+  renderBeads();
+  save();
+  toast('Objectif : ' + value);
+});
+$('#cardToggle').onclick = () => { state.cardOpen = !state.cardOpen; renderCard(); save(); };
 $('#soundBtn').onclick = () => { state.sound = !state.sound; renderToolbar(); save(); if (state.sound) tath(false); };
 $('#vibBtn').onclick = () => { state.vib = !state.vib; renderToolbar(); save(); if (state.vib && navigator.vibrate) navigator.vibrate(20); };
 $('#matBtn').onclick = () => { state.mat = (state.mat + 1) % MATERIALS.length; renderToolbar(); save(); };
