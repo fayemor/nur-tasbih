@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Nûr Tasbih</title>
+<meta name="description" content="Chapelet numérique tactile et recueil d'invocations.">
+<meta name="theme-color" content="#F7F5EE">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nûr Tasbih">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app" data-mat="0">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="4" fill="currentColor"/></g></svg>
+      <h1>Nûr Tasbih</h1>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="view on" id="view-tasbih" aria-label="Chapelet">
+      <article class="card dua-card">
+        <div class="dua-head">
+          <h2 id="duaTitle"></h2>
+          <div class="mini-tools">
+            <button class="chip" id="togPh" aria-pressed="true">Phonétique</button>
+            <button class="chip" id="togFr" aria-pressed="true">Traduction</button>
+            <button class="chip" id="arMinus" aria-label="Réduire le texte arabe">A-</button>
+            <button class="chip" id="arPlus" aria-label="Agrandir le texte arabe">A+</button>
+          </div>
+        </div>
+        <p class="arabic" id="duaAr" dir="rtl" lang="ar"></p>
+        <p class="phon" id="duaPh"></p>
+        <p class="trad" id="duaFr"></p>
+        <div class="progress"><div class="bar"><i id="barFill"></i></div><span id="progText">0 / 33</span></div>
+      </article>
+
+      <div class="counter" id="counter" aria-live="polite">0</div>
+
+      <div class="track" id="track" aria-label="Zone du chapelet : faites glisser vers le bas ou tapotez">
+        <div class="string"></div>
+        <div class="col" id="col"></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="goal">Objectif
+          <select id="goalSel">
+            <option value="33">33</option>
+            <option value="99">99</option>
+            <option value="100">100</option>
+            <option value="1000">1000</option>
+            <option value="0">∞</option>
+          </select>
+        </label>
+        <button class="tool" id="soundBtn" aria-pressed="true">Son</button>
+        <button class="tool" id="vibBtn" aria-pressed="true">Vibration</button>
+        <button class="tool" id="matBtn">Perles : <span id="matName"></span></button>
+        <button class="tool" id="resetBtn">Remise à zéro</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-recueil" aria-label="Recueil">
+      <div class="search-row">
+        <input type="search" id="search" placeholder="Rechercher une invocation" aria-label="Rechercher">
+        <button class="gold-btn" id="addBtn">+ Ajouter</button>
+      </div>
+      <div class="cats" id="cats" role="tablist"></div>
+      <ul class="list" id="list"></ul>
+    </section>
+
+    <section class="view" id="view-suivi" aria-label="Suivi et réglages">
+      <div class="stats">
+        <div class="stat card"><b id="stToday">0</b><span>Aujourd'hui</span></div>
+        <div class="stat card"><b id="stStreak">0</b><span>Jours consécutifs</span></div>
+        <div class="stat card"><b id="stTotal">0</b><span>Total cumulé</span></div>
+      </div>
+      <div class="card settings">
+        <h2>Sauvegarde</h2>
+        <button class="tool wide" id="exportBtn">Exporter mes données (JSON)</button>
+        <button class="tool wide" id="importBtn">Importer des données</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <button class="tool wide danger" id="resetStatsBtn">Réinitialiser les statistiques</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottombar" aria-label="Navigation principale">
+    <button class="nav on" data-view="tasbih">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="19" r="2.5"/></svg>Chapelet</button>
+    <button class="nav" data-view="recueil">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Recueil</button>
+    <button class="nav" data-view="suivi">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Suivi</button>
+  </nav>
+
+  <div class="install" id="installBanner" role="dialog" aria-label="Installer l'application" hidden>
+    <img src="icon-192.png" alt="" width="44" height="44">
+    <div class="install-text">
+      <b>Installer Nûr Tasbih</b>
+      <span id="installHint">Ajoutez l'application à votre écran d'accueil.</span>
+    </div>
+    <button class="gold-btn" id="installYes">Installer</button>
+    <button class="icon-btn" id="installNo" aria-label="Fermer">×</button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <dialog id="confirmDlg">
+    <p id="confirmText"></p>
+    <div class="dlg-actions"><button class="tool" id="confirmNo">Annuler</button><button class="gold-btn" id="confirmYes">Confirmer</button></div>
+  </dialog>
+
+  <dialog id="addDlg">
+    <form id="addForm">
+      <h2>Nouvelle invocation</h2>
+      <label>Titre<input name="title" required maxlength="60"></label>
+      <label>Texte arabe (facultatif)<textarea name="ar" dir="rtl" lang="ar" rows="3"></textarea></label>
+      <label>Phonétique<input name="ph"></label>
+      <label>Traduction<textarea name="fr" rows="2"></textarea></label>
+      <label>Objectif<input name="goal" type="number" min="1" max="100000" value="33"></label>
+      <div class="dlg-actions"><button type="button" class="tool" id="addCancel">Annuler</button><button type="submit" class="gold-btn">Enregistrer</button></div>
+    </form>
+  </dialog>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

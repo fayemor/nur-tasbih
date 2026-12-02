@@ -1,0 +1,390 @@
+'use strict';
+
+const DUAS = [
+  { id: 'subhanallah', cat: 'dhikr', title: 'SubhanAllah', ar: 'سُبْحَانَ ٱللَّٰهِ', ph: 'Soubhâna Llâh', fr: 'Gloire et pureté à Allah.', src: 'Hadith rapporté par Muslim : tasbih après la prière.', goal: 33 },
+  { id: 'alhamdulillah', cat: 'dhikr', title: 'Alhamdulillah', ar: 'ٱلْحَمْدُ لِلَّٰهِ', ph: 'Al-hamdou li-Llâh', fr: 'Louange à Allah.', src: 'Hadith rapporté par Muslim : tahmid après la prière.', goal: 33 },
+  { id: 'allahuakbar', cat: 'dhikr', title: 'Allahu Akbar', ar: 'ٱللَّٰهُ أَكْبَرُ', ph: 'Allâhou akbar', fr: 'Allah est le plus grand.', src: 'Hadith rapporté par Muslim : takbir après la prière.', goal: 33 },
+  { id: 'astaghfirullah', cat: 'dhikr', title: 'Astaghfirullah', ar: 'أَسْتَغْفِرُ ٱللَّٰهَ', ph: 'Astaghfirou Llâh', fr: 'Je demande pardon à Allah.', src: 'Le Prophète ﷺ la répétait plus de soixante-dix fois par jour (Bukhari).', goal: 100 },
+  { id: 'lailaha', cat: 'dhikr', title: 'La ilaha illallah', ar: 'لَا إِلَٰهَ إِلَّا ٱللَّٰهُ', ph: 'Lâ ilâha illa Llâh', fr: "Il n'y a de divinité digne d'adoration qu'Allah.", src: 'Le meilleur dhikr selon un hadith rapporté par Tirmidhi.', goal: 100 },
+  { id: 'hawqala', cat: 'dhikr', title: 'Hawqala', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّٰهِ', ph: 'Lâ hawla wa lâ qouwwata illâ bi-Llâh', fr: "Il n'y a de force ni de puissance qu'en Allah.", src: 'Appelée « un trésor du Paradis » (Bukhari et Muslim).', goal: 100 },
+  { id: 'bihamdihi', cat: 'dhikr', title: 'SubhanAllah wa bihamdihi', ar: 'سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ', ph: 'Soubhâna Llâhi wa bi-hamdih', fr: 'Gloire à Allah et par Sa louange.', src: 'Hadith rapporté par Bukhari et Muslim.', goal: 100 },
+  { id: 'salat-courte', cat: 'salat', title: 'Salat courte sur le Prophète ﷺ', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', ph: 'Allâhoumma salli ʿalâ Mouhammad', fr: 'Ô Allah, prie sur Muhammad.', src: "Quiconque prie sur moi une fois, Allah priera sur lui dix fois (Muslim).", goal: 100 },
+  { id: 'salat-ibrahimiyya', cat: 'salat', title: 'Salat Ibrahimiyya', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ', ph: 'Allâhoumma salli ʿalâ Mouhammadin wa ʿalâ âli Mouhammad, kamâ sallayta ʿalâ Ibrâhîma wa ʿalâ âli Ibrâhîm, innaka Hamîdoun Majîd', fr: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur Ibrahim et sur la famille d'Ibrahim. Tu es Digne de louange et de gloire.", src: 'Formule enseignée par le Prophète ﷺ, récitée dans la prière (Bukhari).', goal: 10 },
+  { id: 'salat-fatih', cat: 'salat', title: 'Salat al-Fatih', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ ٱلْفَاتِحِ لِمَا أُغْلِقَ، وَٱلْخَاتِمِ لِمَا سَبَقَ، نَاصِرِ ٱلْحَقِّ بِٱلْحَقِّ، وَٱلْهَادِي إِلَىٰ صِرَاطِكَ ٱلْمُسْتَقِيمِ، وَعَلَىٰ آلِهِ حَقَّ قَدْرِهِ وَمِقْدَارِهِ ٱلْعَظِيمِ', ph: "Allâhoumma salli ʿalâ sayyidinâ Mouhammadin il-Fâtihi limâ oughliq, wal-khâtimi limâ sabaq, nâsiril-haqqi bil-haqq, wal-hâdî ilâ sirâtikal-moustaqîm, wa ʿalâ âlihi haqqa qadrihi wa miqdârihil-ʿazîm", fr: "Ô Allah, prie sur notre maître Muhammad, celui qui ouvre ce qui était fermé et scelle ce qui a précédé, qui soutient la vérité par la vérité et guide vers Ton chemin droit, ainsi que sur sa famille, à la mesure de son rang et de sa grandeur.", src: 'Formule de salat transmise dans la tradition soufie.', goal: 100 },
+  { id: 'ayat-kursi', cat: 'wird', title: 'Ayat al-Kursi', ar: 'ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ', ph: "Allâhou lâ ilâha illâ houwa, al-Hayyou al-Qayyoûm, lâ ta'khoudhouhou sinatoun wa lâ nawm, lahou mâ fis-samâwâti wa mâ fil-ard...", fr: "Allah ! Il n'y a de divinité que Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui appartient ce qui est dans les cieux et sur la terre... Il est le Très Haut, le Très Grand.", src: 'Sourate Al-Baqara, verset 255. Protection recommandée matin, soir et après la prière.', goal: 1 },
+  { id: 'ikhlas', cat: 'wird', title: 'Sourate Al-Ikhlas', ar: 'قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝ ٱللَّهُ ٱلصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ', ph: "Qoul houwa Llâhou ahad. Allâhou-s-samad. Lam yalid wa lam youlad. Wa lam yakoun lahou koufouwan ahad.", fr: "Dis : « Il est Allah, Unique. Allah, le Seul à être imploré. Il n'a pas engendré et n'a pas été engendré. Et nul n'est égal à Lui. »", src: 'Sourate 112. À réciter trois fois matin et soir (Abu Dawud, Tirmidhi).', goal: 3 },
+  { id: 'hasbiyallah', cat: 'wird', title: 'Hasbiyallah', ar: 'حَسْبِىَ ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ', ph: "Hasbiya Llâhou lâ ilâha illâ houwa, ʿalayhi tawakkaltou wa houwa Rabbou-l-ʿarshi-l-ʿazîm", fr: "Allah me suffit. Il n'y a de divinité que Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.", src: 'Coran 9:129. Rapportée pour le matin et le soir (Abu Dawud).', goal: 7 },
+  { id: 'dua-parents', cat: 'dua', title: 'Pour les parents', ar: 'رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًا', ph: 'Rabbi-rhamhoumâ kamâ rabbayânî saghîrâ', fr: "Seigneur, fais-leur miséricorde comme ils m'ont élevé tout petit.", src: 'Coran 17:24.', goal: 3 },
+  { id: 'dua-rabbana', cat: 'dua', title: 'Le bien ici-bas et dans l\'au-delà', ar: 'رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ', ph: "Rabbanâ âtinâ fid-dounyâ hasanatan wa fil-âkhirati hasanatan wa qinâ ʿadhâban-nâr", fr: "Seigneur, accorde-nous une belle part ici-bas, une belle part dans l'au-delà, et protège-nous du châtiment du Feu.", src: 'Coran 2:201. Invocation très fréquente du Prophète ﷺ (Bukhari).', goal: 7 },
+  { id: 'dua-yunus', cat: 'dua', title: 'Invocation de Yunus (apaisement)', ar: 'لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ', ph: "Lâ ilâha illâ anta soubhânaka innî kountou mina-z-zâlimîn", fr: "Pas de divinité en dehors de Toi ! Gloire à Toi ! J'ai été au nombre des injustes.", src: 'Coran 21:87. Le Prophète ﷺ a dit qu\'Allah répond à celui qui l\'invoque ainsi (Tirmidhi).', goal: 33 }
+];
+
+const CATEGORIES = [['all', 'Tout'], ['dhikr', 'Tasbih & Dhikr'], ['salat', 'Salat ala an-Nabi'], ['wird', 'Wird matin & soir'], ['dua', 'Duas essentiels'], ['mine', 'Mes ajouts']];
+const MATERIALS = ["Bois d'ébène", 'Ambre miel', 'Pierre de jade', 'Perle nacrée'];
+const STORAGE_KEY = 'nur-tasbih-v1';
+const SLOT = 64;
+const SWIPE = 35;
+
+const state = { theme: 'light', sound: true, vib: true, mat: 0, goal: 33, cur: 'subhanallah', count: 0, ph: true, fr: true, ar: 1.8, days: {}, total: 0, custom: [] };
+let category = 'all';
+
+try { Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (e) { /* stockage indisponible */ }
+
+const $ = (selector) => document.querySelector(selector);
+const app = $('#app');
+const col = $('#col');
+const track = $('#track');
+
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignoré */ } }
+function allDuas() { return DUAS.concat(state.custom); }
+function current() { return allDuas().find((d) => d.id === state.cur) || DUAS[0]; }
+function todayKey() { return new Date().toISOString().slice(0, 10); }
+function toast(message) { const t = $('#toast'); t.textContent = message; t.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 1800); }
+
+/* ---------- Audio : « tath » synthétisé ---------- */
+let audioCtx = null;
+let noiseBuffer = null;
+function getAudio() {
+  if (!audioCtx) {
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    audioCtx = new Ctor();
+    noiseBuffer = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.06), audioCtx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function clack(ctx, when, pitch, big) {
+  const length = big ? 0.14 : 0.018;
+  const osc = ctx.createOscillator();
+  const oscGain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(950 * pitch, when);
+  osc.frequency.exponentialRampToValueAtTime(260 * pitch, when + length);
+  oscGain.gain.setValueAtTime(big ? 0.9 : 0.7, when);
+  oscGain.gain.exponentialRampToValueAtTime(0.0001, when + length);
+  osc.connect(oscGain).connect(ctx.destination);
+  osc.start(when);
+  osc.stop(when + length + 0.02);
+  const noise = ctx.createBufferSource();
+  const band = ctx.createBiquadFilter();
+  const noiseGain = ctx.createGain();
+  noise.buffer = noiseBuffer;
+  band.type = 'bandpass';
+  band.frequency.value = 1300 * pitch;
+  band.Q.value = 4;
+  noiseGain.gain.setValueAtTime(0.6, when);
+  noiseGain.gain.exponentialRampToValueAtTime(0.0001, when + 0.03);
+  noise.connect(band).connect(noiseGain).connect(ctx.destination);
+  noise.start(when);
+  noise.stop(when + 0.05);
+}
+function tath(milestone) {
+  if (!state.sound) return;
+  const ctx = getAudio();
+  if (!ctx) return;
+  const pitch = (milestone ? 0.7 : 1) * (1 + (Math.random() * 0.08 - 0.04));
+  clack(ctx, ctx.currentTime, pitch, milestone);
+  if (milestone) clack(ctx, ctx.currentTime + 0.09, pitch * 0.9, true);
+}
+
+/* ---------- Chapelet ---------- */
+function isSeparator(n) { return n > 0 && (n % 33 === 0 || (state.goal > 0 && n === state.goal)); }
+
+function renderBeads() {
+  const rows = Math.ceil(track.clientHeight / SLOT) + 3;
+  col.innerHTML = '';
+  for (let i = 0; i < rows; i++) {
+    const n = state.count + 2 - i;
+    const bead = document.createElement('div');
+    bead.className = 'bead' + (isSeparator(n) ? ' imam' : '');
+    bead.style.top = ((i - 1) * SLOT + (isSeparator(n) ? -5 : 4)) + 'px';
+    col.appendChild(bead);
+  }
+}
+
+function renderCard() {
+  const d = current();
+  $('#duaTitle').textContent = d.title;
+  $('#duaAr').textContent = d.ar || '';
+  $('#duaPh').textContent = d.ph || '';
+  $('#duaFr').textContent = d.fr || '';
+  $('#duaPh').classList.toggle('hidden', !state.ph);
+  $('#duaFr').classList.toggle('hidden', !state.fr);
+  $('#togPh').setAttribute('aria-pressed', state.ph);
+  $('#togFr').setAttribute('aria-pressed', state.fr);
+  document.documentElement.style.setProperty('--arabic-size', state.ar + 'rem');
+}
+
+function renderCounter() {
+  $('#counter').textContent = state.count;
+  const goal = state.goal;
+  $('#progText').textContent = goal ? Math.min(state.count, goal) + ' / ' + goal : state.count + ' / ∞';
+  $('#barFill').style.width = goal ? Math.min(100, (state.count / goal) * 100) + '%' : '0%';
+}
+
+function renderToolbar() {
+  $('#goalSel').value = String(state.goal);
+  $('#soundBtn').setAttribute('aria-pressed', state.sound);
+  $('#vibBtn').setAttribute('aria-pressed', state.vib);
+  $('#matName').textContent = MATERIALS[state.mat];
+  app.dataset.mat = state.mat;
+}
+
+let busy = false;
+function commit() {
+  if (busy) return;
+  busy = true;
+  col.style.transition = 'transform 0.13s cubic-bezier(0.4, 0, 0.9, 0.5)';
+  col.style.transform = 'translateY(' + SLOT + 'px)';
+  setTimeout(() => {
+    state.count++;
+    state.total++;
+    const key = todayKey();
+    state.days[key] = (state.days[key] || 0) + 1;
+    const milestone = state.count % 33 === 0 || (state.goal > 0 && state.count === state.goal);
+    col.style.transition = 'none';
+    renderBeads();
+    col.style.transform = 'translateY(0)';
+    renderCounter();
+    tath(milestone);
+    if (state.vib && navigator.vibrate) navigator.vibrate(milestone ? [80, 40, 80] : 8);
+    if (state.goal > 0 && state.count === state.goal) toast('Objectif atteint : ' + state.goal);
+    save();
+    busy = false;
+  }, 130);
+}
+
+let dragging = false;
+let startY = 0;
+let startTime = 0;
+track.addEventListener('pointerdown', (e) => {
+  if (busy) return;
+  dragging = true;
+  startY = e.clientY;
+  startTime = Date.now();
+  track.setPointerCapture(e.pointerId);
+});
+track.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  const dy = Math.max(0, e.clientY - startY);
+  if (dy >= SWIPE) { dragging = false; commit(); return; }
+  col.style.transition = 'none';
+  col.style.transform = 'translateY(' + dy * 0.7 + 'px)';
+});
+function release(e) {
+  if (!dragging) return;
+  dragging = false;
+  const moved = Math.abs(e.clientY - startY);
+  if (e.type === 'pointerup' && moved < 8 && Date.now() - startTime < 350) { commit(); return; }
+  col.style.transition = 'transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1)';
+  col.style.transform = 'translateY(0)';
+}
+track.addEventListener('pointerup', release);
+track.addEventListener('pointercancel', release);
+window.addEventListener('resize', renderBeads);
+
+/* ---------- Dialogues ---------- */
+function confirmAction(text, onYes) {
+  $('#confirmText').textContent = text;
+  const dlg = $('#confirmDlg');
+  dlg.showModal();
+  $('#confirmYes').onclick = () => { dlg.close(); onYes(); };
+  $('#confirmNo').onclick = () => dlg.close();
+}
+
+/* ---------- Recueil ---------- */
+function normalize(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F]/g, '').toLowerCase(); }
+
+function renderCats() {
+  const box = $('#cats');
+  box.innerHTML = '';
+  CATEGORIES.forEach(([id, label]) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.className = id === category ? 'on' : '';
+    b.onclick = () => { category = id; renderCats(); renderList(); };
+    box.appendChild(b);
+  });
+}
+
+function renderList() {
+  const q = normalize($('#search').value);
+  const items = allDuas().filter((d) => (category === 'all' || d.cat === category) && (!q || normalize(d.title + ' ' + d.ph + ' ' + d.fr + ' ' + d.ar).includes(q)));
+  const list = $('#list');
+  list.innerHTML = '';
+  if (!items.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = category === 'mine' ? 'Aucune invocation personnelle. Touchez « + Ajouter » pour créer la vôtre.' : 'Aucun résultat.';
+    list.appendChild(li);
+    return;
+  }
+  items.forEach((d) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    const title = document.createElement('b');
+    title.textContent = d.title;
+    const small = document.createElement('small');
+    small.textContent = (d.src || 'Invocation personnelle') + ' · Objectif ' + (d.goal || '∞');
+    b.append(title, small);
+    if (d.ar) {
+      const ar = document.createElement('span');
+      ar.className = 'ar-preview';
+      ar.lang = 'ar';
+      ar.textContent = d.ar;
+      b.appendChild(ar);
+    }
+    b.onclick = () => selectDua(d);
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+}
+
+function selectDua(d) {
+  state.cur = d.id;
+  state.goal = d.goal || 0;
+  state.count = 0;
+  save();
+  renderCard();
+  renderToolbar();
+  renderCounter();
+  showView('tasbih');
+  renderBeads();
+}
+
+/* ---------- Suivi ---------- */
+function renderStats() {
+  const today = state.days[todayKey()] || 0;
+  let streak = 0;
+  const d = new Date();
+  if (!today) d.setDate(d.getDate() - 1);
+  while (state.days[d.toISOString().slice(0, 10)] > 0) { streak++; d.setDate(d.getDate() - 1); }
+  $('#stToday').textContent = today;
+  $('#stStreak').textContent = streak;
+  $('#stTotal').textContent = state.total;
+}
+
+/* ---------- Navigation & réglages ---------- */
+function showView(name) {
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + name));
+  document.querySelectorAll('.nav').forEach((n) => n.classList.toggle('on', n.dataset.view === name));
+  if (name === 'suivi') renderStats();
+  if (name === 'recueil') renderList();
+  if (name === 'tasbih') renderBeads();
+}
+document.querySelectorAll('.nav').forEach((n) => n.addEventListener('click', () => showView(n.dataset.view)));
+
+function applyTheme() {
+  document.documentElement.dataset.theme = state.theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = state.theme === 'dark' ? '#08100C' : '#F7F5EE';
+}
+$('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); };
+$('#togPh').onclick = () => { state.ph = !state.ph; renderCard(); save(); };
+$('#togFr').onclick = () => { state.fr = !state.fr; renderCard(); save(); };
+$('#arMinus').onclick = () => { state.ar = Math.max(1.2, +(state.ar - 0.2).toFixed(1)); renderCard(); save(); };
+$('#arPlus').onclick = () => { state.ar = Math.min(3, +(state.ar + 0.2).toFixed(1)); renderCard(); save(); };
+$('#goalSel').onchange = (e) => { state.goal = parseInt(e.target.value, 10); renderCounter(); renderBeads(); save(); };
+$('#soundBtn').onclick = () => { state.sound = !state.sound; renderToolbar(); save(); if (state.sound) tath(false); };
+$('#vibBtn').onclick = () => { state.vib = !state.vib; renderToolbar(); save(); if (state.vib && navigator.vibrate) navigator.vibrate(20); };
+$('#matBtn').onclick = () => { state.mat = (state.mat + 1) % MATERIALS.length; renderToolbar(); save(); };
+$('#resetBtn').onclick = () => confirmAction('Remettre le compteur à zéro ?', () => { state.count = 0; renderCounter(); renderBeads(); save(); });
+$('#search').addEventListener('input', renderList);
+
+$('#addBtn').onclick = () => $('#addDlg').showModal();
+$('#addCancel').onclick = () => $('#addDlg').close();
+$('#addForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  state.custom.push({ id: 'c' + Date.now(), cat: 'mine', title: f.get('title').trim(), ar: f.get('ar').trim(), ph: f.get('ph').trim(), fr: f.get('fr').trim(), src: '', goal: parseInt(f.get('goal'), 10) || 33 });
+  save();
+  e.target.reset();
+  $('#addDlg').close();
+  category = 'mine';
+  renderCats();
+  renderList();
+  toast('Invocation ajoutée');
+});
+
+$('#exportBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'nur-tasbih-sauvegarde.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#importBtn').onclick = () => $('#importFile').click();
+$('#importFile').onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      Object.assign(state, JSON.parse(reader.result));
+      save();
+      init();
+      toast('Données importées');
+    } catch (err) { toast('Fichier invalide'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+};
+$('#resetStatsBtn').onclick = () => confirmAction('Effacer toutes les statistiques ?', () => { state.days = {}; state.total = 0; save(); renderStats(); });
+
+function init() {
+  applyTheme();
+  renderCard();
+  renderToolbar();
+  renderCounter();
+  renderCats();
+  renderList();
+  renderStats();
+  renderBeads();
+}
+init();
+
+/* ---------- PWA : service worker et invitation d'installation ---------- */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+const installBanner = $('#installBanner');
+let deferredInstall = null;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+
+function hideInstall(remember) {
+  installBanner.hidden = true;
+  if (remember) { try { sessionStorage.setItem('nur-install-dismissed', '1'); } catch (e) { /* ignoré */ } }
+}
+function dismissedThisSession() { try { return sessionStorage.getItem('nur-install-dismissed') === '1'; } catch (e) { return false; } }
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstall = e;
+  if (!isStandalone && !dismissedThisSession()) installBanner.hidden = false;
+});
+
+$('#installYes').onclick = async () => {
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    hideInstall(false);
+  } else {
+    toast('Touchez Partager, puis « Sur l\'écran d\'accueil »');
+  }
+};
+$('#installNo').onclick = () => hideInstall(true);
+window.addEventListener('appinstalled', () => { hideInstall(false); toast('Application installée'); });
+
+if (isIos && !isStandalone && !dismissedThisSession()) {
+  $('#installHint').textContent = 'Touchez Partager, puis « Sur l\'écran d\'accueil ».';
+  $('#installYes').textContent = 'Compris';
+  $('#installYes').onclick = () => hideInstall(true);
+  installBanner.hidden = false;
+}
