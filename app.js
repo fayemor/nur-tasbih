@@ -573,6 +573,7 @@ function showWirdBanner(prayer) {
   $('#wirdBanner').hidden = false;
 }
 function notifyWird(prayer) {
+  if (pushActive) return;
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   const body = "C'est l'heure de ton Wird après " + prayer.wolof + ' 📿';
   const options = { body: body, icon: 'icon-192.png', tag: 'nur-wird' };
@@ -627,7 +628,7 @@ function renderReminderPanels() {
     const hint = box.querySelector('.rem-hint');
     if (state.reminder.on) {
       hint.textContent = !('Notification' in window) ? 'Notifications indisponibles ici : seul le bandeau dans l\'application sera affiché.'
-        : Notification.permission === 'granted' ? 'Notification et bandeau actifs tant que l\'application est ouverte ou en arrière-plan.'
+        : Notification.permission === 'granted' ? (pushActive ? 'Rappels envoyés par le serveur : ils arrivent même quand l\'application est fermée.' : 'Notification et bandeau actifs tant que l\'application est ouverte ou en arrière-plan.')
         : 'Notifications non autorisées : seul le bandeau dans l\'application sera affiché.';
     }
     on.onchange = async () => {
@@ -638,10 +639,11 @@ function renderReminderPanels() {
       save();
       renderReminderPanels();
       checkReminder();
+      syncPush();
     };
-    delay.onchange = () => { state.reminder.delay = parseInt(delay.value, 10); save(); renderReminderPanels(); };
-    dua.onchange = () => { state.reminder.dua = dua.value; save(); renderReminderPanels(); };
-    goal.onchange = () => { const v = parseInt(goal.value, 10); state.reminder.goal = v >= 1 && v <= 100000 ? v : 0; save(); renderReminderPanels(); };
+    delay.onchange = () => { state.reminder.delay = parseInt(delay.value, 10); save(); renderReminderPanels(); syncPush(); };
+    dua.onchange = () => { state.reminder.dua = dua.value; save(); renderReminderPanels(); syncPush(); };
+    goal.onchange = () => { const v = parseInt(goal.value, 10); state.reminder.goal = v >= 1 && v <= 100000 ? v : 0; save(); renderReminderPanels(); syncPush(); };
   });
 }
 
@@ -649,9 +651,84 @@ function fillRegions() {
   const select = $('#regionSel');
   if (!select.options.length) {
     Object.keys(REGIONS).forEach((name) => { const o = document.createElement('option'); o.value = name; o.textContent = name; select.appendChild(o); });
-    select.onchange = () => { state.region = select.value; save(); loadTimings(true); };
+    select.onchange = () => { state.region = select.value; save(); loadTimings(true); syncPush(); };
   }
   select.value = state.region;
+}
+
+/* ---------- Notifications push (serveur) ---------- */
+/* Après avoir déployé le dossier push-server, collez son adresse ici, par exemple : 'https://nur-tasbih-push.onrender.com' */
+const PUSH_SERVER = '';
+let pushActive = false;
+
+function pushSupported() {
+  return Boolean(PUSH_SERVER) && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+}
+function urlBase64ToUint8Array(base64) {
+  const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+  const raw = atob(padded.replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+}
+async function enablePush() {
+  if (!pushSupported() || Notification.permission !== 'granted') return false;
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    let subscription = await registration.pushManager.getSubscription();
+    if (!subscription) {
+      const keyResponse = await fetch(PUSH_SERVER + '/api/key');
+      const keyJson = await keyResponse.json();
+      subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(keyJson.key) });
+    }
+    const response = await fetch(PUSH_SERVER + '/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: subscription.toJSON(), region: state.region, delay: state.reminder.delay, duaId: state.reminder.dua, goal: state.reminder.goal })
+    });
+    pushActive = response.ok;
+  } catch (e) { pushActive = false; }
+  return pushActive;
+}
+async function disablePush() {
+  if (!pushSupported()) return;
+  try {
+    const registration = await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.getSubscription();
+    if (subscription) {
+      await fetch(PUSH_SERVER + '/api/unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: subscription.endpoint }) });
+      await subscription.unsubscribe();
+    }
+  } catch (e) { /* ignoré */ }
+  pushActive = false;
+}
+async function syncPush() {
+  if (!pushSupported()) return;
+  if (state.reminder.on) await enablePush(); else await disablePush();
+  renderReminderPanels();
+}
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncPush(); });
+
+function startWirdById(duaId, goal) {
+  const d = allDuas().find((x) => x.id === duaId) || current();
+  selectDua(d);
+  if (goal > 0) state.goal = goal;
+  renderToolbar();
+  renderCounter();
+  renderBeads();
+  save();
+  $('#wirdBanner').hidden = true;
+}
+function handleLaunchParams() {
+  const params = new URLSearchParams(location.search);
+  const duaId = params.get('wird');
+  if (!duaId) return;
+  startWirdById(duaId, parseInt(params.get('goal'), 10) || 0);
+  history.replaceState(null, '', location.pathname);
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'wird') startWirdById(e.data.duaId, e.data.goal || 0);
+  });
 }
 
 setInterval(tick, 1000);
@@ -669,6 +746,8 @@ function init() {
   fillRegions();
   renderReminderPanels();
   loadTimings(false).then(checkReminder);
+  syncPush();
+  handleLaunchParams();
 }
 init();
 
