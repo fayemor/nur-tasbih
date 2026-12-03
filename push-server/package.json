@@ -1,0 +1,13 @@
+{
+  "name": "nur-tasbih-push",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur de notifications push pour les rappels de Wird de Nûr Tasbih",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "keys": "web-push generate-vapid-keys"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": { "web-push": "^3.6.7" }
+}
