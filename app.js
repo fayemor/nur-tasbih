@@ -629,7 +629,7 @@ function renderReminderPanels() {
     if (state.reminder.on) {
       hint.textContent = !('Notification' in window) ? 'Notifications indisponibles ici : seul le bandeau dans l\'application sera affiché.'
         : Notification.permission === 'granted' ? (pushActive ? 'Rappels envoyés par le serveur : ils arrivent même quand l\'application est fermée.' : 'Notification et bandeau actifs tant que l\'application est ouverte ou en arrière-plan.')
-        : 'Notifications non autorisées : seul le bandeau dans l\'application sera affiché.';
+          : 'Notifications non autorisées : seul le bandeau dans l\'application sera affiché.';
     }
     on.onchange = async () => {
       state.reminder.on = on.checked;
@@ -658,7 +658,7 @@ function fillRegions() {
 
 /* ---------- Notifications push (serveur) ---------- */
 /* Après avoir déployé le dossier push-server, collez son adresse ici, par exemple : 'https://nur-tasbih-push.onrender.com' */
-const PUSH_SERVER = '';
+const PUSH_SERVER = 'https://nur-tasbih-push.onrender.com';
 let pushActive = false;
 
 function pushSupported() {
@@ -753,7 +753,7 @@ init();
 
 /* ---------- PWA : service worker et invitation d'installation ---------- */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 }
 
 const installBanner = $('#installBanner');
