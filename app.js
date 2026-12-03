@@ -130,6 +130,7 @@ function renderCard() {
   $('#duaBody').hidden = !state.cardOpen;
   $('#duaCard').classList.toggle('collapsed', !state.cardOpen);
   $('#cardToggle').setAttribute('aria-expanded', state.cardOpen);
+  $('#playBtn').hidden = !d.ar;
 }
 
 function renderCounter() {
@@ -221,6 +222,41 @@ track.addEventListener('pointercancel', release);
 window.addEventListener('resize', renderBeads);
 if ('ResizeObserver' in window) { new ResizeObserver(() => { if (!busy && !dragging) renderBeads(); }).observe(track); }
 
+/* ---------- Lecture vocale du texte arabe ---------- */
+const PLAY_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+const STOP_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+let reading = false;
+
+function setReading(on) {
+  reading = on;
+  const button = $('#playBtn');
+  button.innerHTML = on ? STOP_ICON : PLAY_ICON;
+  button.setAttribute('aria-pressed', on);
+  button.setAttribute('aria-label', on ? 'Arrêter la lecture' : 'Écouter la lecture du texte arabe');
+}
+function stopReading() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  setReading(false);
+}
+function startReading() {
+  const d = current();
+  if (!d.ar) { toast('Pas de texte arabe à lire'); return; }
+  if (!('speechSynthesis' in window)) { toast('Lecture vocale non prise en charge sur cet appareil'); return; }
+  const voices = window.speechSynthesis.getVoices();
+  const arabicVoice = voices.find((v) => v.lang.toLowerCase().startsWith('ar')) || null;
+  if (voices.length > 0 && !arabicVoice) { toast('Aucune voix arabe installée sur cet appareil'); return; }
+  const utterance = new SpeechSynthesisUtterance(d.ar);
+  utterance.lang = 'ar-SA';
+  if (arabicVoice) utterance.voice = arabicVoice;
+  utterance.rate = 0.8;
+  utterance.onend = () => setReading(false);
+  utterance.onerror = () => setReading(false);
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utterance);
+  setReading(true);
+}
+$('#playBtn').onclick = () => { if (reading) stopReading(); else startReading(); };
+
 /* ---------- Dialogues ---------- */
 function confirmAction(text, onYes) {
   $('#confirmText').textContent = text;
@@ -285,6 +321,7 @@ function renderList() {
 }
 
 function selectDua(d) {
+  stopReading();
   state.cur = d.id;
   state.goal = d.goal || 0;
   state.count = 0;

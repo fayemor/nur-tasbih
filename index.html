@@ -35,9 +35,14 @@
       <article class="card dua-card" id="duaCard">
         <div class="dua-head">
           <h2 id="duaTitle"></h2>
-          <button class="icon-btn small" id="cardToggle" aria-expanded="true" aria-controls="duaBody" aria-label="Réduire ou agrandir la carte de lecture">
+          <div class="head-actions">
+            <button class="icon-btn small" id="playBtn" aria-pressed="false" aria-label="Écouter la lecture du texte arabe">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+            </button>
+            <button class="icon-btn small" id="cardToggle" aria-expanded="true" aria-controls="duaBody" aria-label="Réduire ou agrandir la carte de lecture">
             <svg id="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
           </button>
+          </div>
         </div>
         <div id="duaBody">
           <div class="mini-tools">
