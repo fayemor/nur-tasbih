@@ -8,9 +8,11 @@ const DUAS = [
   { id: 'lailaha', cat: 'dhikr', title: 'La ilaha illallah', ar: 'لَا إِلَٰهَ إِلَّا ٱللَّٰهُ', ph: 'Lâ ilâha illa Llâh', fr: "Il n'y a de divinité digne d'adoration qu'Allah.", src: 'Le meilleur dhikr selon un hadith rapporté par Tirmidhi.', goal: 100 },
   { id: 'hawqala', cat: 'dhikr', title: 'Hawqala', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّٰهِ', ph: 'Lâ hawla wa lâ qouwwata illâ bi-Llâh', fr: "Il n'y a de force ni de puissance qu'en Allah.", src: 'Appelée « un trésor du Paradis » (Bukhari et Muslim).', goal: 100 },
   { id: 'bihamdihi', cat: 'dhikr', title: 'SubhanAllah wa bihamdihi', ar: 'سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ', ph: 'Soubhâna Llâhi wa bi-hamdih', fr: 'Gloire à Allah et par Sa louange.', src: 'Hadith rapporté par Bukhari et Muslim.', goal: 100 },
+  { id: 'hasbunallah', cat: 'dhikr', title: "Hasbunallahu wa ni'mal Wakil", ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', ph: "Hasbounallâhou wa ni'mal-Wakîl", fr: "Allah nous suffit, Il est notre meilleur Garant.", src: "Parole d'Ibrahim ﷺ dans le feu et du Prophète ﷺ face à la menace (Bukhari), citée dans le Coran 3:173.", tips: ["Rythme recommandé : 450 fois par jour (soit 90 fois après chacune des 5 prières quotidiennes) pour la protection divine, la sérénité face aux épreuves et le dénouement des situations difficiles."], goal: 450 },
   { id: 'salat-nur', cat: 'salat', title: 'Salat an-Nûr adh-Dhâtî', ar: 'اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ، النُّورِ الذَّاتِي وَالسِّرِّ السَّارِي فِي سَائِرِ الأَسْمَاءِ وَالصِّفَاتِ', ph: "Allâhoumma salli wa sallim wa bârik ʿalâ Sayyidinâ Mouhammadin, an-Noûriz-Zâtî was-Sirris-Sârî fî sâ'iril-Asmâ'i was-Sifât", fr: "Ô Allah, prie, salue et bénis notre maître Muhammad, la Lumière essentielle et le Secret qui circule dans l'ensemble des Noms et des Attributs.", src: "Recommandations de wird transmises dans la pratique soufie ; ce ne sont pas des règles fixées par un hadith.", tips: ["Wird quotidien recommandé : 100 fois par jour (idéalement 20 fois après chacune des 5 prières, environ 10 minutes).", "3 fois après le Fajr : minimum rapide pour la protection du jour.", "41 fois par jour : rythme léger pour la paix du cœur et l'ouverture (rizq).", "500 fois par jour : usage ponctuel pour une épreuve ou un besoin urgent (100 fois après chaque prière)."], goal: 100 },
   { id: 'salat-courte', cat: 'salat', title: 'Salat courte sur le Prophète ﷺ', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ', ph: 'Allâhoumma salli ʿalâ Mouhammad', fr: 'Ô Allah, prie sur Muhammad.', src: "Quiconque prie sur moi une fois, Allah priera sur lui dix fois (Muslim).", goal: 100 },
   { id: 'salat-ibrahimiyya', cat: 'salat', title: 'Salat Ibrahimiyya', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ', ph: 'Allâhoumma salli ʿalâ Mouhammadin wa ʿalâ âli Mouhammad, kamâ sallayta ʿalâ Ibrâhîma wa ʿalâ âli Ibrâhîm, innaka Hamîdoun Majîd', fr: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur Ibrahim et sur la famille d'Ibrahim. Tu es Digne de louange et de gloire.", src: 'Formule complète enseignée par le Prophète ﷺ à ses compagnons (Bukhari et Muslim).', tips: ['Elle se récite aussi dans le tachahhoud de la prière.', 'Objectif par défaut : 100 fois.'], goal: 100 },
+  { id: 'salat-ibrahimiyya-complete', cat: 'salat', title: 'Salat Ibrahimiyya complète (avec Bârik)', ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ', ph: "Allâhoumma salli 'alâ Mouhammadin wa 'alâ âli Mouhammadin, kamâ sallayta 'alâ Ibrâhîma wa 'alâ âli Ibrâhîma, innaka Hamîdoun Majîd. Allâhoumma bârik 'alâ Mouhammadin wa 'alâ âli Mouhammadin, kamâ bârakta 'alâ Ibrâhîma wa 'alâ âli Ibrâhîma, innaka Hamîdoun Majîd", fr: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad, comme Tu as prié sur Ibrahim et sur la famille d'Ibrahim, Tu es certes Digne de louange et de gloire. Ô Allah, bénis Muhammad et la famille de Muhammad, comme Tu as béni Ibrahim et la famille d'Ibrahim, Tu es certes Digne de louange et de gloire.", src: "Formule complète enseignée par le Prophète ﷺ à ses compagnons (Bukhari et Muslim).", tips: ["Objectif par défaut : 100 fois."], goal: 100 },
   { id: 'salat-fatih', cat: 'salat', title: 'Salat al-Fatih', ar: 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ ٱلْفَاتِحِ لِمَا أُغْلِقَ، وَٱلْخَاتِمِ لِمَا سَبَقَ، نَاصِرِ ٱلْحَقِّ بِٱلْحَقِّ، وَٱلْهَادِي إِلَىٰ صِرَاطِكَ ٱلْمُسْتَقِيمِ، وَعَلَىٰ آلِهِ حَقَّ قَدْرِهِ وَمِقْدَارِهِ ٱلْعَظِيمِ', ph: "Allâhoumma salli ʿalâ sayyidinâ Mouhammadin il-Fâtihi limâ oughliq, wal-khâtimi limâ sabaq, nâsiril-haqqi bil-haqq, wal-hâdî ilâ sirâtikal-moustaqîm, wa ʿalâ âlihi haqqa qadrihi wa miqdârihil-ʿazîm", fr: "Ô Allah, prie sur notre maître Muhammad, celui qui ouvre ce qui était fermé et scelle ce qui a précédé, qui soutient la vérité par la vérité et guide vers Ton chemin droit, ainsi que sur sa famille, à la mesure de son rang et de sa grandeur.", src: 'Formule de salat transmise dans la tradition soufie.', goal: 100 },
   { id: 'salat-nariyah', cat: 'salat', title: 'Salat an-Nâriyah (at-Tafrijiyya)', ar: 'اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَىٰ سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ، وَتَنْفَرِجُ بِهِ الْكُرَبُ، وَتُقْضَىٰ بِهِ الْحَوَائِجُ، وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ، وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ، وَعَلَىٰ آلِهِ وَصَحْبِهِ فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ', ph: "Allâhoumma salli salâtan kâmilatan wa sallim salâman tâmman ʿalâ sayyidinâ Mouhammadinil-ladhî tanhallou bihil-ʿouqad, wa tanfariju bihil-kourab, wa touqdâ bihil-hawâ'ij, wa tounâlou bihir-raghâ'ibou wa housnoul-khawâtim, wa youstasqal-ghamâmou bi-wajhihil-karîm, wa ʿalâ âlihi wa sahbihi fî koulli lamhatin wa nafasin bi-ʿadadi koulli maʿloumin laka", fr: "Ô Allah, prie d'une prière parfaite et salue d'un salut complet notre maître Muhammad, par qui se dénouent les nœuds, se dissipent les peines, s'accomplissent les besoins, s'obtiennent les désirs et les belles fins, et par le noble visage de qui l'on demande la pluie aux nuages ; ainsi que sur sa famille et ses compagnons, à chaque instant et à chaque souffle, autant que tout ce que Tu connais.", src: "Formule transmise dans la tradition soufie ; elle est recommandée pour dissiper les soucis et obtenir l'exaucement des besoins.", tips: ["41 fois : rythme courant.", "4444 fois : récitation ponctuelle pour une grande nécessité, selon la tradition (utilisez « Personnalisé… » pour fixer cet objectif)."], goal: 41 },
   { id: 'salat-munjiyah', cat: 'salat', title: 'Salat al-Munjiyah (Tunjîna)', ar: 'اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِينَا بِهَا مِنْ جَمِيعِ الْأَهْوَالِ وَالْآفَاتِ، وَتَقْضِي لَنَا بِهَا جَمِيعَ الْحَاجَاتِ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيعِ السَّيِّئَاتِ، وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ، وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ', ph: "Allâhoumma salli ʿalâ sayyidinâ Mouhammadin salâtan tounjînâ bihâ min jamîʿil-ahwâli wal-âfât, wa taqdî lanâ bihâ jamîʿal-hâjât, wa touttahhirounâ bihâ min jamîʿis-sayyi'ât, wa tarfaʿounâ bihâ ʿindaka aʿlad-darajât, wa touballighounâ bihâ aqsal-ghâyâti min jamîʿil-khayrâti fil-hayâti wa baʿdal-mamât", fr: "Ô Allah, prie sur notre maître Muhammad d'une prière par laquelle Tu nous sauves de toutes les frayeurs et calamités, Tu nous accordes tous nos besoins, Tu nous purifies de tous les péchés, Tu nous élèves auprès de Toi aux plus hauts degrés et Tu nous fais atteindre le but ultime de tous les biens, dans cette vie et après la mort.", src: "Formule transmise dans la tradition soufie ; elle est recommandée pour la délivrance et la protection dans les épreuves.", tips: ["Objectif par défaut : 100 fois."], goal: 100 },
@@ -18,19 +20,23 @@ const DUAS = [
   { id: 'salat-ummi', cat: 'salat', title: 'Salat al-Ummî', ar: 'اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَىٰ آلِهِ وَصَحْبِهِ وَسَلِّمْ', ph: "Allâhoumma salli ʿalâ Sayyidinâ Mouhammadin-in-Nabiyyil-Oummiyyi wa ʿalâ âlihi wa sahbihi wa sallim", fr: "Ô Allah, prie sur notre maître Muhammad, le Prophète illettré, ainsi que sur sa famille et ses compagnons, et accorde-leur le salut.", src: "Pratique du vendredi après la prière de l'après-midi. Le hadith qui la rapporte est jugé faible par plusieurs savants ; elle reste une prière sur le Prophète ﷺ, louable en elle-même.", tips: ["80 fois le vendredi.", "100 fois les autres jours."], goal: 80 },
   { id: 'ayat-kursi', cat: 'wird', title: 'Ayat al-Kursi', ar: 'ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ', ph: "Allâhou lâ ilâha illâ houwa, al-Hayyou al-Qayyoûm, lâ ta'khoudhouhou sinatoun wa lâ nawm, lahou mâ fis-samâwâti wa mâ fil-ard...", fr: "Allah ! Il n'y a de divinité que Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui appartient ce qui est dans les cieux et sur la terre... Il est le Très Haut, le Très Grand.", src: 'Sourate Al-Baqara, verset 255. Protection recommandée matin, soir et après la prière.', goal: 1 },
   { id: 'ikhlas', cat: 'wird', title: 'Sourate Al-Ikhlas', ar: 'قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝ ٱللَّهُ ٱلصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ', ph: "Qoul houwa Llâhou ahad. Allâhou-s-samad. Lam yalid wa lam youlad. Wa lam yakoun lahou koufouwan ahad.", fr: "Dis : « Il est Allah, Unique. Allah, le Seul à être imploré. Il n'a pas engendré et n'a pas été engendré. Et nul n'est égal à Lui. »", src: 'Sourate 112. À réciter trois fois matin et soir (Abu Dawud, Tirmidhi).', goal: 3 },
+  { id: 'sayyid-istighfar', cat: 'wird', title: "Sayyid al-Istighfar (la maîtresse des demandes de pardon)", ar: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', ph: "Allâhoumma Anta Rabbî lâ ilâha illâ Anta, khalaqtanî wa anâ 'abdouka, wa anâ 'alâ 'ahdika wa wa'dika masta-ta'tou, a'oûdhou bika min charri mâ sana'tou, aboû-ou laka bini'matika 'alayya, wa aboû-ou bidhanbî faghfir lî fa-innahou lâ yaghfiroudh-dhounoûba illâ Anta", fr: "Ô Allah, Tu es mon Seigneur, il n'y a de divinité digne d'adoration que Toi. Tu m'as créé et je suis Ton serviteur, et je me conforme autant que je le peux à mon engagement et à ma promesse envers Toi. Je cherche refuge auprès de Toi contre le mal que j'ai commis. Je reconnais Tes bienfaits envers moi et je reconnais mes péchés. Pardonne-moi donc, car nul autre que Toi ne pardonne les péchés.", src: "Rapporté par Bukhari : le Prophète ﷺ l'a appelée « sayyid al-istighfâr », la maîtresse des demandes de pardon.", tips: ["À réciter une fois le matin et une fois le soir.", "Le hadith insiste pour la dire avec foi et conviction."], goal: 3 },
   { id: 'hasbiyallah', cat: 'wird', title: 'Hasbiyallah', ar: 'حَسْبِىَ ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ', ph: "Hasbiya Llâhou lâ ilâha illâ houwa, ʿalayhi tawakkaltou wa houwa Rabbou-l-ʿarshi-l-ʿazîm", fr: "Allah me suffit. Il n'y a de divinité que Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.", src: 'Coran 9:129. Rapportée pour le matin et le soir (Abu Dawud).', goal: 7 },
   { id: 'dua-parents', cat: 'dua', title: 'Pour les parents', ar: 'رَّبِّ ٱرْحَمْهُمَا كَمَا رَبَّيَانِى صَغِيرًا', ph: 'Rabbi-rhamhoumâ kamâ rabbayânî saghîrâ', fr: "Seigneur, fais-leur miséricorde comme ils m'ont élevé tout petit.", src: 'Coran 17:24.', goal: 3 },
   { id: 'dua-rabbana', cat: 'dua', title: 'Le bien ici-bas et dans l\'au-delà', ar: 'رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ', ph: "Rabbanâ âtinâ fid-dounyâ hasanatan wa fil-âkhirati hasanatan wa qinâ ʿadhâban-nâr", fr: "Seigneur, accorde-nous une belle part ici-bas, une belle part dans l'au-delà, et protège-nous du châtiment du Feu.", src: 'Coran 2:201. Invocation très fréquente du Prophète ﷺ (Bukhari).', goal: 7 },
-  { id: 'dua-yunus', cat: 'dua', title: 'Invocation de Yunus (apaisement)', ar: 'لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ', ph: "Lâ ilâha illâ anta soubhânaka innî kountou mina-z-zâlimîn", fr: "Pas de divinité en dehors de Toi ! Gloire à Toi ! J'ai été au nombre des injustes.", src: 'Coran 21:87. Le Prophète ﷺ a dit qu\'Allah répond à celui qui l\'invoque ainsi (Tirmidhi).', goal: 33 }
+  { id: 'dua-yunus', cat: 'dua', title: 'Invocation de Yunus (apaisement)', ar: 'لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ', ph: "Lâ ilâha illâ anta soubhânaka innî kountou mina-z-zâlimîn", fr: "Pas de divinité en dehors de Toi ! Gloire à Toi ! J'ai été au nombre des injustes.", src: 'Coran 21:87. Le Prophète ﷺ a dit qu\'Allah répond à celui qui l\'invoque ainsi (Tirmidhi).', goal: 33 },
+  { id: 'dua-defunt', cat: 'defunts', title: 'Invocation pour un défunt', ar: 'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالمَاءِ وَالثَّلْجِ وَالبَرَدِ، وَنَقِّهِ مِنَ الخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ', ph: "Allâhoumma-ghfir lahou war-hamhou, wa 'âfihi wa'fou 'anhou, wa akrim nouzoulahou, wa wassi' moudkhalahou, waghsilhou bil-mâ-i wath-thalji wal-baradi, wa naqqihi minal-khatâyâ kamâ naqqaytath-thawbal-abyada minad-danasi, wa abdilhou dâran khayran min dârihi", fr: "Ô Allah, pardonne-lui et fais-lui miséricorde, accorde-lui le salut et absous-le, honore sa demeure et élargis sa tombe. Lave-le avec l'eau, la neige et la grêle, et purifie-le des péchés comme Tu purifies le vêtement blanc de la souillure, et donne-lui une demeure meilleure que la sienne.", src: "Invocation du Prophète ﷺ lors de la prière funéraire (Muslim).", tips: ["Pour une femme, dire « lahâ / war-hamhâ » ; pour plusieurs défunts, dire « lahoum / war-hamhoum »."], goal: 7 },
+  { id: 'dua-parents-defunts', cat: 'defunts', title: 'Pour les parents (vivants ou décédés)', ar: 'رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', ph: "Rabbir-hamhoumâ kamâ rabbayânî saghîrâ", fr: "Seigneur, fais-leur miséricorde à tous deux comme ils m'ont élevé tout petit.", src: "Coran 17:24. Valable pour des parents vivants comme pour des parents décédés.", tips: ["Objectif par défaut : 33 fois."], goal: 33 },
+  { id: 'dua-croyants-defunts', cat: 'defunts', title: 'Pour l\'ensemble des croyants décédés', ar: 'اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا', ph: "Allâhoumma-ghfir lihayyinâ wa mayyitinâ, wa châhidinâ wa ghâ-ibinâ, wa saghîrinâ wa kabîrinâ, wa dhakarinâ wa ounthânâ", fr: "Ô Allah, pardonne à nos vivants et à nos morts, à ceux qui sont présents et à ceux qui sont absents, à nos jeunes et à nos vieux, à nos hommes et à nos femmes.", src: "Invocation du Prophète ﷺ lors de la prière funéraire (Abu Dawud, Tirmidhi).", tips: ["Objectif par défaut : 11 fois."], goal: 11 }
 ];
 
-const CATEGORIES = [['all', 'Tout'], ['dhikr', 'Tasbih & Dhikr'], ['salat', 'Salat ala an-Nabi'], ['wird', 'Wird matin & soir'], ['dua', 'Duas essentiels'], ['mine', 'Mes ajouts']];
+const CATEGORIES = [['all', 'Tout'], ['dhikr', 'Tasbih & Dhikr'], ['salat', 'Salat ala an-Nabi'], ['wird', 'Wird matin & soir'], ['dua', 'Duas essentiels'], ['defunts', 'Défunts & Parents'], ['mine', 'Mes ajouts']];
 const MATERIALS = ["Bois d'ébène", 'Ambre miel', 'Pierre de jade', 'Perle nacrée'];
 const STORAGE_KEY = 'nur-tasbih-v1';
 const SLOT = 64;
 const SWIPE = 35;
 
-const state = { theme: 'light', sound: true, vib: true, mat: 0, goal: 33, cur: 'subhanallah', count: 0, ph: true, fr: true, ar: 1.8, cardOpen: true, days: {}, total: 0, custom: [] };
+const state = { theme: 'light', sound: true, vib: true, mat: 0, goal: 33, cur: 'subhanallah', count: 0, ph: true, fr: true, ar: 1.8, cardOpen: true, region: 'Dakar', prayerCache: null, reminder: { on: false, delay: 15, dua: 'hasbunallah', goal: 0 }, reminded: {}, days: {}, total: 0, custom: [] };
 let category = 'all';
 
 try { Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (e) { /* stockage indisponible */ }
@@ -447,6 +453,210 @@ $('#importFile').onchange = (e) => {
 };
 $('#resetStatsBtn').onclick = () => confirmAction('Effacer tout votre suivi ? Cette action est définitive.', () => { state.days = {}; state.total = 0; save(); renderStats(); });
 
+/* ---------- Horaires de prière du Sénégal ---------- */
+const REGIONS = {
+  'Dakar': [14.6928, -17.4467], 'Thiès': [14.7910, -16.9359], 'Touba / Diourbel': [14.8500, -15.8833],
+  'Saint-Louis': [16.0179, -16.4896], 'Kaolack': [14.1652, -16.0753], 'Ziguinchor': [12.5681, -16.2719],
+  'Louga': [15.6144, -16.2240], 'Tambacounda': [13.7707, -13.6673], 'Kolda': [12.8830, -14.9500],
+  'Fatick': [14.3390, -16.4111], 'Kaffrine': [14.1059, -15.5508], 'Kédougou': [12.5579, -12.1743],
+  'Matam': [15.6559, -13.2554], 'Sédhiou': [12.7080, -15.5569]
+};
+const PRAYERS = [
+  { key: 'Fajr', name: 'Fajr', wolof: 'Subh' },
+  { key: 'Dhuhr', name: 'Dhuhr', wolof: 'Tisbar' },
+  { key: 'Asr', name: 'Asr', wolof: 'Takusaan' },
+  { key: 'Maghrib', name: 'Maghrib', wolof: 'Timis' },
+  { key: 'Isha', name: 'Isha', wolof: 'Guéwé' }
+];
+let timings = null;
+let loadedFor = '';
+
+function pad(n) { return String(n).padStart(2, '0'); }
+function localDateKey() { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function prayerDate(hhmm, dayOffset) {
+  const parts = hhmm.split(':');
+  const d = new Date();
+  d.setDate(d.getDate() + (dayOffset || 0));
+  d.setHours(parseInt(parts[0], 10), parseInt(parts[1], 10), 0, 0);
+  return d;
+}
+
+async function loadTimings(force) {
+  const key = localDateKey();
+  loadedFor = key;
+  const cached = state.prayerCache;
+  if (!force && cached && cached.date === key && cached.region === state.region) {
+    timings = Object.assign({}, cached, { offline: false });
+    renderPrayers();
+    return;
+  }
+  const coords = REGIONS[state.region] || REGIONS.Dakar;
+  const now = new Date();
+  const url = 'https://api.aladhan.com/v1/timings/' + pad(now.getDate()) + '-' + pad(now.getMonth() + 1) + '-' + now.getFullYear()
+    + '?latitude=' + coords[0] + '&longitude=' + coords[1] + '&method=3&tune=0,0,0,0,0,4,0,4,0';
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('http');
+    const json = await response.json();
+    const times = {};
+    PRAYERS.forEach((p) => { times[p.key] = json.data.timings[p.key].slice(0, 5); });
+    const hijri = json.data.date.hijri;
+    timings = { date: key, region: state.region, times: times, hijri: hijri.day + ' ' + hijri.month.en + ' ' + hijri.year + ' H', offline: false };
+    state.prayerCache = timings;
+    save();
+  } catch (err) {
+    if (cached && cached.region === state.region) {
+      timings = Object.assign({}, cached, { offline: true });
+    } else {
+      timings = null;
+      toast('Horaires indisponibles : connectez-vous une fois à internet');
+    }
+  }
+  renderPrayers();
+}
+
+function renderPrayers() {
+  const greg = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('#prGreg').textContent = greg.charAt(0).toUpperCase() + greg.slice(1);
+  $('#prHijri').textContent = timings ? timings.hijri : '';
+  const list = $('#prList');
+  list.innerHTML = '';
+  if (timings) {
+    PRAYERS.forEach((p) => {
+      const li = document.createElement('li');
+      li.dataset.key = p.key;
+      const label = document.createElement('span');
+      label.className = 'pr-name';
+      label.textContent = p.name;
+      const small = document.createElement('small');
+      small.textContent = p.wolof;
+      label.appendChild(small);
+      const time = document.createElement('b');
+      time.textContent = timings.times[p.key];
+      li.append(label, time);
+      list.appendChild(li);
+    });
+  }
+  $('#prNote').textContent = !timings ? 'Les horaires apparaîtront dès la première connexion.'
+    : timings.offline ? 'Hors ligne : derniers horaires enregistrés (' + timings.date + ').' : 'Horaires de ' + state.region + ' · méthode MWL avec ajustement local.';
+  updateCountdown();
+}
+
+function updateCountdown() {
+  const label = $('#prCountdown');
+  if (!timings) { label.textContent = '--'; return; }
+  const now = new Date();
+  let nextIndex = -1;
+  let nextDate = null;
+  PRAYERS.forEach((p, i) => {
+    const d = prayerDate(timings.times[p.key]);
+    if (nextIndex === -1 && d > now) { nextIndex = i; nextDate = d; }
+  });
+  if (nextIndex === -1) { nextIndex = 0; nextDate = prayerDate(timings.times.Fajr, 1); }
+  const currentIndex = (nextIndex + PRAYERS.length - 1) % PRAYERS.length;
+  const seconds = Math.max(0, Math.floor((nextDate - now) / 1000));
+  label.textContent = PRAYERS[nextIndex].name + ' dans ' + pad(Math.floor(seconds / 3600)) + 'h ' + pad(Math.floor((seconds % 3600) / 60)) + 'm ' + pad(seconds % 60) + 's';
+  document.querySelectorAll('#prList li').forEach((li) => {
+    li.classList.toggle('next', li.dataset.key === PRAYERS[nextIndex].key);
+    li.classList.toggle('now', li.dataset.key === PRAYERS[currentIndex].key);
+  });
+}
+
+function tick() {
+  if (loadedFor !== localDateKey()) loadTimings(false);
+  updateCountdown();
+}
+
+/* ---------- Rappel de wird après la prière ---------- */
+function showWirdBanner(prayer) {
+  $('#wirdText').textContent = "C'est l'heure de ton Wird après " + prayer.wolof + ' 📿';
+  $('#wirdBanner').hidden = false;
+}
+function notifyWird(prayer) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const body = "C'est l'heure de ton Wird après " + prayer.wolof + ' 📿';
+  const options = { body: body, icon: 'icon-192.png', tag: 'nur-wird' };
+  const fallback = () => { try { new Notification('Nûr Tasbih', options); } catch (e) { /* ignoré */ } };
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistration().then((reg) => { if (reg) reg.showNotification('Nûr Tasbih', options); else fallback(); }).catch(fallback);
+  } else { fallback(); }
+}
+function checkReminder() {
+  if (!state.reminder.on || !timings) return;
+  const today = localDateKey();
+  Object.keys(state.reminded).forEach((k) => { if (k.indexOf(today) !== 0) delete state.reminded[k]; });
+  const now = Date.now();
+  PRAYERS.forEach((p) => {
+    const due = prayerDate(timings.times[p.key]).getTime() + state.reminder.delay * 60000;
+    const id = today + '-' + p.key;
+    if (now >= due && now < due + 45 * 60000 && !state.reminded[id]) {
+      state.reminded[id] = 1;
+      save();
+      showWirdBanner(p);
+      notifyWird(p);
+    }
+  });
+}
+$('#wirdStart').onclick = () => {
+  const d = allDuas().find((x) => x.id === state.reminder.dua) || current();
+  selectDua(d);
+  if (state.reminder.goal > 0) state.goal = state.reminder.goal;
+  renderToolbar();
+  renderCounter();
+  renderBeads();
+  save();
+  $('#wirdBanner').hidden = true;
+};
+$('#wirdClose').onclick = () => { $('#wirdBanner').hidden = true; };
+
+function renderReminderPanels() {
+  document.querySelectorAll('.rem-box').forEach((box) => {
+    box.innerHTML = '<label class="switch-row"><span>Rappel de Wird après chaque prière</span><span class="switch"><input type="checkbox" class="rem-on"><i class="slider"></i></span></label>'
+      + '<div class="rem-opts"><label>Délai après l\'Adhan<select class="rem-delay"><option value="10">10 min</option><option value="15">15 min</option><option value="20">20 min</option></select></label>'
+      + '<label>Invocation à lancer<select class="rem-dua"></select></label>'
+      + '<label>Grains par rappel<input type="number" class="rem-goal" min="1" max="100000" placeholder="Objectif de l\'invocation"></label></div><p class="rem-hint"></p>';
+    const on = box.querySelector('.rem-on');
+    const delay = box.querySelector('.rem-delay');
+    const dua = box.querySelector('.rem-dua');
+    const goal = box.querySelector('.rem-goal');
+    allDuas().forEach((d) => { const o = document.createElement('option'); o.value = d.id; o.textContent = d.title; dua.appendChild(o); });
+    on.checked = state.reminder.on;
+    delay.value = String(state.reminder.delay);
+    dua.value = state.reminder.dua;
+    goal.value = state.reminder.goal > 0 ? state.reminder.goal : '';
+    const hint = box.querySelector('.rem-hint');
+    if (state.reminder.on) {
+      hint.textContent = !('Notification' in window) ? 'Notifications indisponibles ici : seul le bandeau dans l\'application sera affiché.'
+        : Notification.permission === 'granted' ? 'Notification et bandeau actifs tant que l\'application est ouverte ou en arrière-plan.'
+        : 'Notifications non autorisées : seul le bandeau dans l\'application sera affiché.';
+    }
+    on.onchange = async () => {
+      state.reminder.on = on.checked;
+      if (on.checked && 'Notification' in window && Notification.permission === 'default') {
+        try { await Notification.requestPermission(); } catch (e) { /* ignoré */ }
+      }
+      save();
+      renderReminderPanels();
+      checkReminder();
+    };
+    delay.onchange = () => { state.reminder.delay = parseInt(delay.value, 10); save(); renderReminderPanels(); };
+    dua.onchange = () => { state.reminder.dua = dua.value; save(); renderReminderPanels(); };
+    goal.onchange = () => { const v = parseInt(goal.value, 10); state.reminder.goal = v >= 1 && v <= 100000 ? v : 0; save(); renderReminderPanels(); };
+  });
+}
+
+function fillRegions() {
+  const select = $('#regionSel');
+  if (!select.options.length) {
+    Object.keys(REGIONS).forEach((name) => { const o = document.createElement('option'); o.value = name; o.textContent = name; select.appendChild(o); });
+    select.onchange = () => { state.region = select.value; save(); loadTimings(true); };
+  }
+  select.value = state.region;
+}
+
+setInterval(tick, 1000);
+setInterval(checkReminder, 30000);
+
 function init() {
   applyTheme();
   renderCard();
@@ -456,6 +666,9 @@ function init() {
   renderList();
   renderStats();
   renderBeads();
+  fillRegions();
+  renderReminderPanels();
+  loadTimings(false).then(checkReminder);
 }
 init();
 

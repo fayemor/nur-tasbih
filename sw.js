@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'nur-tasbih-v4';
+const CACHE = 'nur-tasbih-v5';
 const FILES = ['./', './index.html', './style.css', './app.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
@@ -16,6 +16,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (new URL(event.request.url).hostname.indexOf('aladhan') !== -1) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const network = fetch(event.request).then((response) => {
@@ -26,6 +27,16 @@ self.addEventListener('fetch', (event) => {
         return response;
       }).catch(() => cached);
       return cached || network;
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windows) => {
+      for (const client of windows) { if ('focus' in client) return client.focus(); }
+      return self.clients.openWindow('./index.html');
     })
   );
 });

@@ -99,11 +99,29 @@
       <ul class="list" id="list"></ul>
     </section>
 
+    <section class="view" id="view-prieres" aria-label="Horaires de prière">
+      <div class="card pr-head">
+        <label class="region">Région
+          <select id="regionSel"></select>
+        </label>
+        <p class="pr-greg" id="prGreg"></p>
+        <p class="pr-hijri" id="prHijri"></p>
+        <div class="pr-next"><b id="prCountdown">--</b></div>
+        <p class="pr-note" id="prNote"></p>
+      </div>
+      <ol class="pr-list" id="prList"></ol>
+      <div class="card"><div class="rem-box" id="remBoxPrayer"></div></div>
+    </section>
+
     <section class="view" id="view-suivi" aria-label="Suivi et réglages">
       <div class="stats">
         <div class="stat card"><b id="stToday">0</b><span>Aujourd'hui</span></div>
         <div class="stat card"><b id="stStreak">0</b><span>Jours de suite</span></div>
         <div class="stat card"><b id="stTotal">0</b><span>Grains égrenés</span></div>
+      </div>
+      <div class="card settings">
+        <h2>Rappel de wird</h2>
+        <div class="rem-box" id="remBoxSuivi"></div>
       </div>
       <div class="card settings">
         <h2>Ma sauvegarde</h2>
@@ -118,8 +136,15 @@
   <nav class="bottombar" aria-label="Navigation principale">
     <button class="nav on" data-view="tasbih"><i class="ph-thin ph-dots-three-vertical"></i>Chapelet</button>
     <button class="nav" data-view="recueil"><i class="ph-thin ph-book-open-text"></i>Recueil</button>
+    <button class="nav" data-view="prieres"><i class="ph-thin ph-mosque"></i>Prières</button>
     <button class="nav" data-view="suivi"><i class="ph-thin ph-chart-bar"></i>Suivi</button>
   </nav>
+
+  <div class="wird-banner" id="wirdBanner" role="alert" hidden>
+    <span id="wirdText"></span>
+    <button class="gold-btn" id="wirdStart">Commencer mon Wird</button>
+    <button class="icon-btn small" id="wirdClose" aria-label="Fermer"><i class="ph-thin ph-x"></i></button>
+  </div>
 
   <div class="install" id="installBanner" role="dialog" aria-label="Installer l'application" hidden>
     <img src="icon-192.png" alt="" width="44" height="44">
