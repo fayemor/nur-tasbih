@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'nur-tasbih-v3';
+const CACHE = 'nur-tasbih-v4';
 const FILES = ['./', './index.html', './style.css', './app.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {

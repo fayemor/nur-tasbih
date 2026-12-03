@@ -98,6 +98,11 @@ function tath(milestone) {
 /* ---------- Chapelet ---------- */
 function isSeparator(n) { return n > 0 && (n % 33 === 0 || (state.goal > 0 && n === state.goal)); }
 
+function pseudoRandom(n, k) {
+  const x = Math.sin(n * 12.9898 + k * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 function renderBeads() {
   const rows = Math.ceil(track.clientHeight / SLOT) + 3;
   col.innerHTML = '';
@@ -106,6 +111,11 @@ function renderBeads() {
     const bead = document.createElement('div');
     bead.className = 'bead' + (isSeparator(n) ? ' imam' : '');
     bead.style.top = ((i - 1) * SLOT + (isSeparator(n) ? -5 : 4)) + 'px';
+    bead.style.setProperty('--lx', (24 + pseudoRandom(n, 1) * 18).toFixed(1) + '%');
+    bead.style.setProperty('--ly', (20 + pseudoRandom(n, 2) * 16).toFixed(1) + '%');
+    bead.style.setProperty('--hx', (9 + pseudoRandom(n, 3) * 10).toFixed(1) + 'px');
+    bead.style.setProperty('--hy', (6 + pseudoRandom(n, 4) * 7).toFixed(1) + 'px');
+    bead.style.filter = 'brightness(' + (0.9 + pseudoRandom(n, 5) * 0.18).toFixed(3) + ')';
     col.appendChild(bead);
   }
 }
@@ -162,6 +172,7 @@ function openGoalDialog() {
 
 function renderToolbar() {
   renderGoalSelect();
+  $('#soundIcon').className = 'ph-thin ' + (state.sound ? 'ph-speaker-high' : 'ph-speaker-slash');
   $('#soundBtn').setAttribute('aria-pressed', state.sound);
   $('#vibBtn').setAttribute('aria-pressed', state.vib);
   $('#matName').textContent = MATERIALS[state.mat];
@@ -186,7 +197,7 @@ function commit() {
     renderCounter();
     tath(milestone);
     if (state.vib && navigator.vibrate) navigator.vibrate(milestone ? [80, 40, 80] : 8);
-    if (state.goal > 0 && state.count === state.goal) toast('Objectif atteint : ' + state.goal);
+    if (state.goal > 0 && state.count === state.goal) toast('Objectif atteint : ' + state.goal + ' grains');
     save();
     busy = false;
   }, 130);
@@ -223,8 +234,8 @@ window.addEventListener('resize', renderBeads);
 if ('ResizeObserver' in window) { new ResizeObserver(() => { if (!busy && !dragging) renderBeads(); }).observe(track); }
 
 /* ---------- Lecture vocale du texte arabe ---------- */
-const PLAY_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
-const STOP_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+const PLAY_ICON = '<i class="ph-thin ph-play"></i>';
+const STOP_ICON = '<i class="ph-thin ph-stop"></i>';
 let reading = false;
 
 function setReading(on) {
@@ -289,7 +300,7 @@ function renderList() {
   if (!items.length) {
     const li = document.createElement('li');
     li.className = 'empty';
-    li.textContent = category === 'mine' ? 'Aucune invocation personnelle. Touchez « + Ajouter » pour créer la vôtre.' : 'Aucun résultat.';
+    li.textContent = category === 'mine' ? 'Rien ici pour l\'instant. Touchez « Ajouter » pour écrire votre propre invocation.' : 'Rien trouvé pour cette recherche.';
     list.appendChild(li);
     return;
   }
@@ -357,6 +368,7 @@ document.querySelectorAll('.nav').forEach((n) => n.addEventListener('click', () 
 
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
+  $('#themeIcon').className = 'ph-thin ' + (state.theme === 'dark' ? 'ph-sun' : 'ph-moon');
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = state.theme === 'dark' ? '#08100C' : '#F7F5EE';
 }
@@ -391,7 +403,7 @@ $('#cardToggle').onclick = () => { state.cardOpen = !state.cardOpen; renderCard(
 $('#soundBtn').onclick = () => { state.sound = !state.sound; renderToolbar(); save(); if (state.sound) tath(false); };
 $('#vibBtn').onclick = () => { state.vib = !state.vib; renderToolbar(); save(); if (state.vib && navigator.vibrate) navigator.vibrate(20); };
 $('#matBtn').onclick = () => { state.mat = (state.mat + 1) % MATERIALS.length; renderToolbar(); save(); };
-$('#resetBtn').onclick = () => confirmAction('Remettre le compteur à zéro ?', () => { state.count = 0; renderCounter(); renderBeads(); save(); });
+$('#resetBtn').onclick = () => confirmAction('Recommencer depuis le début ?', () => { state.count = 0; renderCounter(); renderBeads(); save(); });
 $('#search').addEventListener('input', renderList);
 
 $('#addBtn').onclick = () => $('#addDlg').showModal();
@@ -413,7 +425,7 @@ $('#exportBtn').onclick = () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'nur-tasbih-sauvegarde.json';
+  a.download = 'nur-tasbih-mon-avancee.json';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
@@ -427,13 +439,13 @@ $('#importFile').onchange = (e) => {
       Object.assign(state, JSON.parse(reader.result));
       save();
       init();
-      toast('Données importées');
-    } catch (err) { toast('Fichier invalide'); }
+      toast('Sauvegarde retrouvée');
+    } catch (err) { toast('Ce fichier n\'est pas une sauvegarde valide'); }
   };
   reader.readAsText(file);
   e.target.value = '';
 };
-$('#resetStatsBtn').onclick = () => confirmAction('Effacer toutes les statistiques ?', () => { state.days = {}; state.total = 0; save(); renderStats(); });
+$('#resetStatsBtn').onclick = () => confirmAction('Effacer tout votre suivi ? Cette action est définitive.', () => { state.days = {}; state.total = 0; save(); renderStats(); });
 
 function init() {
   applyTheme();
