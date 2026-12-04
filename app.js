@@ -481,27 +481,70 @@ function prayerDate(hhmm, dayOffset) {
   return d;
 }
 
+const REFERENCE = {
+  /* Calendrier Baxdaad TV : Subh, Tisbar, Takusaan, Timis, Guéwé. Le jour affiché sur l'image était « Jeudi 02 », mais le 2 décembre 2026 est un mercredi : date prise = jeudi 3 décembre. À corriger ici si besoin. */
+  date: '2026-12-03',
+  times: {
+    'Touba / Diourbel': ['05:58', '13:23', '16:23', '18:40', '19:51'],
+    'Dakar': ['06:04', '13:29', '16:29', '18:46', '19:57'],
+    'Fatick': ['06:00', '13:25', '16:25', '18:42', '19:53'],
+    'Louga': ['05:56', '13:21', '16:21', '18:38', '19:49'],
+    'Kaolack': ['06:00', '13:25', '16:25', '18:42', '19:53'],
+    'Kolda': ['05:53', '13:18', '16:18', '18:35', '19:46'],
+    'Matam': ['05:53', '13:18', '16:18', '18:35', '19:46'],
+    'Saint-Louis': ['05:56', '13:21', '16:21', '18:38', '19:48'],
+    'Tambacounda': ['05:50', '13:15', '16:15', '18:32', '19:43'],
+    'Thiès': ['06:02', '13:27', '16:27', '18:44', '19:55'],
+    'Ziguinchor': ['06:00', '13:25', '16:25', '18:42', '19:53']
+  }
+};
+/* Régions absentes du tableau : on reprend le décalage de la ville voisine. */
+const REFERENCE_FALLBACK = { 'Kaffrine': 'Kaolack', 'Kédougou': 'Tambacounda', 'Sédhiou': 'Kolda' };
+
+function toMinutes(hhmm) { const p = hhmm.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+function fromMinutes(total) { const t = ((total % 1440) + 1440) % 1440; return pad(Math.floor(t / 60)) + ':' + pad(t % 60); }
+
+async function fetchAladhan(coords, day, month, year) {
+  const url = 'https://api.aladhan.com/v1/timings/' + pad(day) + '-' + pad(month) + '-' + year
+    + '?latitude=' + coords[0] + '&longitude=' + coords[1] + '&method=3';
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('http');
+  const json = await response.json();
+  return json.data;
+}
+
+/* Décalage (en minutes) entre le calendrier de référence et le calcul d'Aladhan, calculé une seule fois par région. */
+async function getCalibration(region) {
+  const saved = state.calibration && state.calibration[region];
+  if (saved && saved.date === REFERENCE.date) return saved.offsets;
+  const referenceRegion = REFERENCE.times[region] ? region : REFERENCE_FALLBACK[region];
+  const parts = REFERENCE.date.split('-').map(Number);
+  const data = await fetchAladhan(REGIONS[referenceRegion], parts[2], parts[1], parts[0]);
+  const offsets = {};
+  PRAYERS.forEach((p, i) => { offsets[p.key] = toMinutes(REFERENCE.times[referenceRegion][i]) - toMinutes(data.timings[p.key].slice(0, 5)); });
+  state.calibration = state.calibration || {};
+  state.calibration[region] = { date: REFERENCE.date, offsets: offsets };
+  return offsets;
+}
+
 async function loadTimings(force) {
   const key = localDateKey();
   loadedFor = key;
   const cached = state.prayerCache;
-  if (!force && cached && cached.date === key && cached.region === state.region) {
+  if (!force && cached && cached.date === key && cached.region === state.region && cached.cal === REFERENCE.date) {
     timings = Object.assign({}, cached, { offline: false });
     renderPrayers();
     return;
   }
   const coords = REGIONS[state.region] || REGIONS.Dakar;
   const now = new Date();
-  const url = 'https://api.aladhan.com/v1/timings/' + pad(now.getDate()) + '-' + pad(now.getMonth() + 1) + '-' + now.getFullYear()
-    + '?latitude=' + coords[0] + '&longitude=' + coords[1] + '&method=3&tune=0,0,0,0,0,4,0,4,0';
   try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error('http');
-    const json = await response.json();
+    const offsets = await getCalibration(state.region);
+    const data = await fetchAladhan(coords, now.getDate(), now.getMonth() + 1, now.getFullYear());
     const times = {};
-    PRAYERS.forEach((p) => { times[p.key] = json.data.timings[p.key].slice(0, 5); });
-    const hijri = json.data.date.hijri;
-    timings = { date: key, region: state.region, times: times, hijri: hijri.day + ' ' + hijri.month.en + ' ' + hijri.year + ' H', offline: false };
+    PRAYERS.forEach((p) => { times[p.key] = fromMinutes(toMinutes(data.timings[p.key].slice(0, 5)) + offsets[p.key]); });
+    const hijri = data.date.hijri;
+    timings = { date: key, region: state.region, cal: REFERENCE.date, times: times, hijri: hijri.day + ' ' + hijri.month.en + ' ' + hijri.year + ' H', offline: false };
     state.prayerCache = timings;
     save();
   } catch (err) {
@@ -538,7 +581,7 @@ function renderPrayers() {
     });
   }
   $('#prNote').textContent = !timings ? 'Les horaires apparaîtront dès la première connexion.'
-    : timings.offline ? 'Hors ligne : derniers horaires enregistrés (' + timings.date + ').' : 'Horaires de ' + state.region + ' · méthode MWL avec ajustement local.';
+    : timings.offline ? 'Hors ligne : derniers horaires enregistrés (' + timings.date + ').' : 'Horaires de ' + state.region + ' · calés sur le calendrier Baxdaad TV.';
   updateCountdown();
 }
 
@@ -629,7 +672,7 @@ function renderReminderPanels() {
     if (state.reminder.on) {
       hint.textContent = !('Notification' in window) ? 'Notifications indisponibles ici : seul le bandeau dans l\'application sera affiché.'
         : Notification.permission === 'granted' ? (pushActive ? 'Rappels envoyés par le serveur : ils arrivent même quand l\'application est fermée.' : 'Notification et bandeau actifs tant que l\'application est ouverte ou en arrière-plan.')
-          : 'Notifications non autorisées : seul le bandeau dans l\'application sera affiché.';
+        : 'Notifications non autorisées : seul le bandeau dans l\'application sera affiché.';
     }
     on.onchange = async () => {
       state.reminder.on = on.checked;
@@ -658,7 +701,7 @@ function fillRegions() {
 
 /* ---------- Notifications push (serveur) ---------- */
 /* Après avoir déployé le dossier push-server, collez son adresse ici, par exemple : 'https://nur-tasbih-push.onrender.com' */
-const PUSH_SERVER = 'https://nur-tasbih-push.onrender.com';
+const PUSH_SERVER = '';
 let pushActive = false;
 
 function pushSupported() {
@@ -753,7 +796,7 @@ init();
 
 /* ---------- PWA : service worker et invitation d'installation ---------- */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
 const installBanner = $('#installBanner');

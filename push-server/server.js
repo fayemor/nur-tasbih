@@ -42,6 +42,26 @@ const PRAYERS = [
   { key: 'Maghrib', wolof: 'Timis' }, { key: 'Isha', wolof: 'Guéwé' }
 ];
 
+const REFERENCE = {
+  /* Calendrier Baxdaad TV : Subh, Tisbar, Takusaan, Timis, Guéwé. Le jour affiché sur l'image était « Jeudi 02 », mais le 2 décembre 2026 est un mercredi : date prise = jeudi 3 décembre. À corriger ici si besoin. */
+  date: '2026-12-03',
+  times: {
+    'Touba / Diourbel': ['05:58', '13:23', '16:23', '18:40', '19:51'],
+    'Dakar': ['06:04', '13:29', '16:29', '18:46', '19:57'],
+    'Fatick': ['06:00', '13:25', '16:25', '18:42', '19:53'],
+    'Louga': ['05:56', '13:21', '16:21', '18:38', '19:49'],
+    'Kaolack': ['06:00', '13:25', '16:25', '18:42', '19:53'],
+    'Kolda': ['05:53', '13:18', '16:18', '18:35', '19:46'],
+    'Matam': ['05:53', '13:18', '16:18', '18:35', '19:46'],
+    'Saint-Louis': ['05:56', '13:21', '16:21', '18:38', '19:48'],
+    'Tambacounda': ['05:50', '13:15', '16:15', '18:32', '19:43'],
+    'Thiès': ['06:02', '13:27', '16:27', '18:44', '19:55'],
+    'Ziguinchor': ['06:00', '13:25', '16:25', '18:42', '19:53']
+  }
+};
+/* Régions absentes du tableau : on reprend le décalage de la ville voisine. */
+const REFERENCE_FALLBACK = { 'Kaffrine': 'Kaolack', 'Kédougou': 'Tambacounda', 'Sédhiou': 'Kolda' };
+
 /* ---------- Stockage des abonnements (fichier JSON, écriture atomique) ---------- */
 let subscriptions = {};
 try { subscriptions = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); } catch (e) { subscriptions = {}; }
@@ -58,22 +78,39 @@ function toSeconds(text) {
   const match = /(\d{1,2}):(\d{2})/.exec(text || '');
   return match ? parseInt(match[1], 10) * 3600 + parseInt(match[2], 10) * 60 : null;
 }
+const calibrations = {};
+async function fetchTimings(coords, day, month, year) {
+  const url = 'https://api.aladhan.com/v1/timings/' + day + '-' + month + '-' + year
+    + '?latitude=' + coords[0] + '&longitude=' + coords[1] + '&method=3';
+  const response = await fetch(url);
+  const json = await response.json();
+  if (json.code !== 200) throw new Error('réponse invalide');
+  const times = {};
+  PRAYERS.forEach((p) => { times[p.key] = toSeconds(json.data.timings[p.key]); });
+  if (Object.values(times).some((v) => v === null)) throw new Error('horaires incomplets');
+  return times;
+}
+/* Décalage (en secondes) entre le calendrier de référence et le calcul d'Aladhan, calculé une fois par région. */
+async function getCalibration(region) {
+  if (calibrations[region]) return calibrations[region];
+  const referenceRegion = REFERENCE.times[region] ? region : REFERENCE_FALLBACK[region];
+  const [year, month, day] = REFERENCE.date.split('-');
+  const api = await fetchTimings(REGIONS[referenceRegion], day, month, year);
+  const offsets = {};
+  PRAYERS.forEach((p, i) => { offsets[p.key] = toSeconds(REFERENCE.times[referenceRegion][i]) - api[p.key]; });
+  calibrations[region] = offsets;
+  return offsets;
+}
 async function getTimes(region, date) {
   const key = region + '|' + date;
   if (timesCache[key]) return timesCache[key];
   if (failures[key] && Date.now() - failures[key] < 60000) return null;
-  const [year, month, day] = date.split('-');
-  const [latitude, longitude] = REGIONS[region];
-  const url = 'https://api.aladhan.com/v1/timings/' + day + '-' + month + '-' + year
-    + '?latitude=' + latitude + '&longitude=' + longitude
-    + '&method=3&tune=0,0,0,0,0,4,0,4,0&timezonestring=Africa/Dakar';
   try {
-    const response = await fetch(url);
-    const json = await response.json();
-    if (json.code !== 200) throw new Error('réponse invalide');
+    const offsets = await getCalibration(region);
+    const [year, month, day] = date.split('-');
+    const api = await fetchTimings(REGIONS[region], day, month, year);
     const times = {};
-    PRAYERS.forEach((p) => { times[p.key] = toSeconds(json.data.timings[p.key]); });
-    if (Object.values(times).some((v) => v === null)) throw new Error('horaires incomplets');
+    PRAYERS.forEach((p) => { times[p.key] = api[p.key] + offsets[p.key]; });
     Object.keys(timesCache).forEach((k) => { if (k.split('|')[1] !== date) delete timesCache[k]; });
     timesCache[key] = times;
     return times;
