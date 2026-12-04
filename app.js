@@ -30,13 +30,61 @@ const DUAS = [
   { id: 'dua-croyants-defunts', cat: 'defunts', title: 'Pour l\'ensemble des croyants décédés', ar: 'اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا', ph: "Allâhoumma-ghfir lihayyinâ wa mayyitinâ, wa châhidinâ wa ghâ-ibinâ, wa saghîrinâ wa kabîrinâ, wa dhakarinâ wa ounthânâ", fr: "Ô Allah, pardonne à nos vivants et à nos morts, à ceux qui sont présents et à ceux qui sont absents, à nos jeunes et à nos vieux, à nos hommes et à nos femmes.", src: "Invocation du Prophète ﷺ lors de la prière funéraire (Abu Dawud, Tirmidhi).", tips: ["Objectif par défaut : 11 fois."], goal: 11 }
 ];
 
-const CATEGORIES = [['all', 'Tout'], ['dhikr', 'Tasbih & Dhikr'], ['salat', 'Salat ala an-Nabi'], ['wird', 'Wird matin & soir'], ['dua', 'Duas essentiels'], ['defunts', 'Défunts & Parents'], ['mine', 'Mes ajouts']];
+const NOMS = [["ٱلرَّحْمَٰنُ","Ar-Rahmân","Le Tout Miséricordieux"],["ٱلرَّحِيمُ","Ar-Rahîm","Le Très Miséricordieux"],["ٱلْمَلِكُ","Al-Malik","Le Souverain"],["ٱلْقُدُّوسُ","Al-Quddûs","Le Très Saint"],["ٱلسَّلَامُ","As-Salâm","La Paix"],["ٱلْمُؤْمِنُ","Al-Mu'min","Celui qui donne la sécurité"],["ٱلْمُهَيْمِنُ","Al-Muhaymin","Le Protecteur"],["ٱلْعَزِيزُ","Al-'Azîz","Le Tout-Puissant"],["ٱلْجَبَّارُ","Al-Jabbâr","Le Contraignant"],["ٱلْمُتَكَبِّرُ","Al-Mutakabbir","Le Majestueux"],["ٱلْخَالِقُ","Al-Khâliq","Le Créateur"],["ٱلْبَارِئُ","Al-Bâri'","Le Producteur"],["ٱلْمُصَوِّرُ","Al-Musawwir","Le Formateur"],["ٱلْغَفَّارُ","Al-Ghaffâr","Le Grand Pardonneur"],["ٱلْقَهَّارُ","Al-Qahhâr","Le Dominateur"],["ٱلْوَهَّابُ","Al-Wahhâb","Le Grand Donateur"],["ٱلرَّزَّاقُ","Ar-Razzâq","Le Pourvoyeur"],["ٱلْفَتَّاحُ","Al-Fattâh","Celui qui ouvre"],["ٱلْعَلِيمُ","Al-'Alîm","L'Omniscient"],["ٱلْقَابِضُ","Al-Qâbid","Celui qui resserre"],["ٱلْبَاسِطُ","Al-Bâsit","Celui qui étend"],["ٱلْخَافِضُ","Al-Khâfid","Celui qui abaisse"],["ٱلرَّافِعُ","Ar-Râfi'","Celui qui élève"],["ٱلْمُعِزُّ","Al-Mu'izz","Celui qui honore"],["ٱلْمُذِلُّ","Al-Mudhill","Celui qui humilie"],["ٱلسَّمِيعُ","As-Samî'","L'Audient"],["ٱلْبَصِيرُ","Al-Basîr","Le Clairvoyant"],["ٱلْحَكَمُ","Al-Hakam","Le Juge"],["ٱلْعَدْلُ","Al-'Adl","Le Juste"],["ٱللَّطِيفُ","Al-Latîf","Le Subtil"],["ٱلْخَبِيرُ","Al-Khabîr","Le Parfaitement Informé"],["ٱلْحَلِيمُ","Al-Halîm","Le Longanime"],["ٱلْعَظِيمُ","Al-'Azîm","Le Très Grand"],["ٱلْغَفُورُ","Al-Ghafûr","Le Pardonneur"],["ٱلشَّكُورُ","Ash-Shakûr","Le Très Reconnaissant"],["ٱلْعَلِيُّ","Al-'Alî","Le Très Haut"],["ٱلْكَبِيرُ","Al-Kabîr","Le Grand"],["ٱلْحَفِيظُ","Al-Hafîz","Le Gardien"],["ٱلْمُقِيتُ","Al-Muqît","Le Nourricier"],["ٱلْحَسِيبُ","Al-Hasîb","Celui qui suffit et demande compte"],["ٱلْجَلِيلُ","Al-Jalîl","Le Sublime"],["ٱلْكَرِيمُ","Al-Karîm","Le Généreux"],["ٱلرَّقِيبُ","Ar-Raqîb","Le Vigilant"],["ٱلْمُجِيبُ","Al-Mujîb","Celui qui exauce"],["ٱلْوَاسِعُ","Al-Wâsi'","Le Vaste"],["ٱلْحَكِيمُ","Al-Hakîm","Le Sage"],["ٱلْوَدُودُ","Al-Wadûd","Le Très Aimant"],["ٱلْمَجِيدُ","Al-Majîd","Le Glorieux"],["ٱلْبَاعِثُ","Al-Bâ'ith","Celui qui ressuscite"],["ٱلشَّهِيدُ","Ash-Shahîd","Le Témoin"],["ٱلْحَقُّ","Al-Haqq","La Vérité"],["ٱلْوَكِيلُ","Al-Wakîl","Le Garant"],["ٱلْقَوِيُّ","Al-Qawî","Le Fort"],["ٱلْمَتِينُ","Al-Matîn","L'Inébranlable"],["ٱلْوَلِيُّ","Al-Walî","Le Protecteur, l'Allié"],["ٱلْحَمِيدُ","Al-Hamîd","Le Digne de louange"],["ٱلْمُحْصِي","Al-Muhsî","Celui qui dénombre"],["ٱلْمُبْدِئُ","Al-Mubdi'","Celui qui commence la création"],["ٱلْمُعِيدُ","Al-Mu'îd","Celui qui ramène à la vie"],["ٱلْمُحْيِي","Al-Muhyî","Celui qui donne la vie"],["ٱلْمُمِيتُ","Al-Mumît","Celui qui donne la mort"],["ٱلْحَيُّ","Al-Hayy","Le Vivant"],["ٱلْقَيُّومُ","Al-Qayyûm","Celui qui subsiste par Lui-même"],["ٱلْوَاجِدُ","Al-Wâjid","Celui qui trouve tout"],["ٱلْمَاجِدُ","Al-Mâjid","Le Noble"],["ٱلْوَاحِدُ","Al-Wâhid","L'Unique"],["ٱلْأَحَدُ","Al-Ahad","L'Un"],["ٱلصَّمَدُ","As-Samad","Le Seul à être imploré"],["ٱلْقَادِرُ","Al-Qâdir","Le Capable"],["ٱلْمُقْتَدِرُ","Al-Muqtadir","Le Tout Puissant"],["ٱلْمُقَدِّمُ","Al-Muqaddim","Celui qui avance"],["ٱلْمُؤَخِّرُ","Al-Mu'akhkhir","Celui qui retarde"],["ٱلْأَوَّلُ","Al-Awwal","Le Premier"],["ٱلْآخِرُ","Al-Âkhir","Le Dernier"],["ٱلظَّاهِرُ","Az-Zâhir","L'Apparent"],["ٱلْبَاطِنُ","Al-Bâtin","Le Caché"],["ٱلْوَالِي","Al-Wâlî","Le Maître"],["ٱلْمُتَعَالِي","Al-Muta'âlî","Le Très Élevé"],["ٱلْبَرُّ","Al-Barr","Le Bienfaisant"],["ٱلتَّوَّابُ","At-Tawwâb","Celui qui accueille le repentir"],["ٱلْمُنْتَقِمُ","Al-Muntaqim","Celui qui punit"],["ٱلْعَفُوُّ","Al-'Afuww","Celui qui efface les fautes"],["ٱلرَّءُوفُ","Ar-Ra'ûf","Le Très Compatissant"],["مَالِكُ ٱلْمُلْكِ","Mâlik-ul-Mulk","Le Maître du Royaume"],["ذُو ٱلْجَلَالِ وَٱلْإِكْرَامِ","Dhul-Jalâli wal-Ikrâm","Le Détenteur de la Majesté et de la Générosité"],["ٱلْمُقْسِطُ","Al-Muqsit","L'Équitable"],["ٱلْجَامِعُ","Al-Jâmi'","Celui qui rassemble"],["ٱلْغَنِيُّ","Al-Ghanî","Le Riche par Lui-même"],["ٱلْمُغْنِي","Al-Mughnî","Celui qui enrichit"],["ٱلْمَانِعُ","Al-Mâni'","Celui qui empêche"],["ٱلضَّارُّ","Ad-Dârr","Celui qui afflige"],["ٱلنَّافِعُ","An-Nâfi'","Celui qui avantage"],["ٱلنُّورُ","An-Nûr","La Lumière"],["ٱلْهَادِي","Al-Hâdî","Le Guide"],["ٱلْبَدِيعُ","Al-Badî'","Le Créateur sans modèle"],["ٱلْبَاقِي","Al-Bâqî","Le Subsistant"],["ٱلْوَارِثُ","Al-Wârith","L'Héritier"],["ٱلرَّشِيدُ","Ar-Rashîd","Celui qui guide vers le droit chemin"],["ٱلصَّبُورُ","As-Sabûr","Le Très Patient"]];
+/* Deux formes pour chaque Nom : Récitation (« Al-… ») et Invocation (« Yâ … », sans l'article, usage du wird). */
+const NOM_SPECIAL = {
+  'مَالِكُ ٱلْمُلْكِ': ['يَا مَالِكَ ٱلْمُلْكِ', 'Yâ Mâlika-l-Mulk', 'Ô Maître du Royaume'],
+  'ذُو ٱلْجَلَالِ وَٱلْإِكْرَامِ': ['يَا ذَا ٱلْجَلَالِ وَٱلْإِكْرَامِ', 'Yâ Dhal-Jalâli wal-Ikrâm', 'Ô Détenteur de la Majesté et de la Générosité']
+};
+function vocativeArabic(ar) {
+  if (NOM_SPECIAL[ar]) return NOM_SPECIAL[ar][0];
+  let rest = ar.replace(/^\u0671\u0644\u0652?/, '');
+  const first = /^(.)([\u064B-\u0652\u0670]*)/.exec(rest);
+  if (first) rest = first[1] + first[2].replace('\u0651', '') + rest.slice(first[0].length);
+  return 'يَا ' + rest;
+}
+function vocativePhonetic(ar, ph) {
+  if (NOM_SPECIAL[ar]) return NOM_SPECIAL[ar][1];
+  return 'Yâ ' + ph.replace(/^(Al|Ar|As|At|Ash|Az|An|Ad|Adh)-/, '');
+}
+function vocativeFrench(ar, fr) {
+  if (NOM_SPECIAL[ar]) return NOM_SPECIAL[ar][2];
+  return 'Ô ' + fr.replace(/^(Le |La |Les |L')/, '');
+}
+NOMS.forEach((n, i) => {
+  DUAS.push({
+    id: 'nom-' + (i + 1), cat: 'noms', n: i + 1,
+    arAl: n[0], phAl: n[1], frAl: n[2],
+    arYa: vocativeArabic(n[0]), phYa: vocativePhonetic(n[0], n[1]), frYa: vocativeFrench(n[0], n[2]),
+    title: '', ar: '', ph: '', fr: '',
+    src: 'Asma ul-Husna, les plus beaux Noms d\'Allah (Coran 7:180).',
+    tips: ['Objectif par défaut : 99 fois.', 'Mode Invocation (Yâ …) pour le wird sur le chapelet ; mode Récitation (Al-…) pour lire la liste.'],
+    goal: 99
+  });
+});
+function applyNomsMode() {
+  const invocation = state.nomsMode !== 'recitation';
+  DUAS.filter((d) => d.cat === 'noms').forEach((d) => {
+    d.ar = invocation ? d.arYa : d.arAl;
+    d.ph = invocation ? d.phYa : d.phAl;
+    d.fr = invocation ? d.frYa : d.frAl;
+    d.title = d.n + '. ' + d.ph;
+  });
+}
+function updateNomsToggle() {
+  $('#nomsToggle').hidden = category !== 'noms';
+  const invocation = state.nomsMode !== 'recitation';
+  $('#modeInvocation').setAttribute('aria-pressed', invocation);
+  $('#modeRecitation').setAttribute('aria-pressed', !invocation);
+}
+
+const CATEGORIES = [['all', 'Tout'], ['dhikr', 'Tasbih & Dhikr'], ['salat', 'Salat ala an-Nabi'], ['wird', 'Wird matin & soir'], ['dua', 'Duas essentiels'], ['defunts', 'Défunts & Parents'], ['noms', '99 Noms d\'Allah'], ['mine', 'Mes ajouts']];
 const MATERIALS = ["Bois d'ébène", 'Ambre miel', 'Pierre de jade', 'Perle nacrée'];
 const STORAGE_KEY = 'nur-tasbih-v1';
 const SLOT = 64;
 const SWIPE = 35;
 
-const state = { theme: 'light', sound: true, vib: true, mat: 0, goal: 33, cur: 'subhanallah', count: 0, ph: true, fr: true, ar: 1.8, cardOpen: true, region: 'Dakar', prayerCache: null, reminder: { on: false, delay: 15, dua: 'hasbunallah', goal: 0 }, reminded: {}, days: {}, total: 0, custom: [] };
+const state = { theme: 'light', sound: true, vib: true, mat: 0, goal: 33, cur: 'subhanallah', count: 0, ph: true, fr: true, ar: 1.8, cardOpen: true, region: 'Dakar', prayerCache: null, reminder: { on: false, delay: 15, dua: 'hasbunallah', goal: 0 }, reminded: {}, nomsMode: 'invocation', adhan: { on: false, voice: 'mecque' }, adhanDone: {}, mosque: false, days: {}, total: 0, custom: [] };
 let category = 'all';
 
 try { Object.assign(state, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch (e) { /* stockage indisponible */ }
@@ -93,7 +141,7 @@ function clack(ctx, when, pitch, big) {
   noise.stop(when + 0.05);
 }
 function tath(milestone) {
-  if (!state.sound) return;
+  if (!state.sound || state.mosque) return;
   const ctx = getAudio();
   if (!ctx) return;
   const pitch = (milestone ? 0.7 : 1) * (1 + (Math.random() * 0.08 - 0.04));
@@ -202,7 +250,7 @@ function commit() {
     col.style.transform = 'translateY(0)';
     renderCounter();
     tath(milestone);
-    if (state.vib && navigator.vibrate) navigator.vibrate(milestone ? [80, 40, 80] : 8);
+    if (navigator.vibrate && (state.vib || state.mosque)) navigator.vibrate(state.mosque ? (milestone ? [25, 30, 25] : 4) : (milestone ? [80, 40, 80] : 8));
     if (state.goal > 0 && state.count === state.goal) toast('Objectif atteint : ' + state.goal + ' grains');
     save();
     busy = false;
@@ -299,6 +347,7 @@ function renderCats() {
 }
 
 function renderList() {
+  updateNomsToggle();
   const q = normalize($('#search').value);
   const items = allDuas().filter((d) => (category === 'all' || d.cat === category) && (!q || normalize(d.title + ' ' + d.ph + ' ' + d.fr + ' ' + d.ar).includes(q)));
   const list = $('#list');
@@ -376,7 +425,7 @@ function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
   $('#themeIcon').className = 'ph-thin ' + (state.theme === 'dark' ? 'ph-sun' : 'ph-moon');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = state.theme === 'dark' ? '#08100C' : '#F7F5EE';
+  if (meta) meta.content = state.mosque ? '#000000' : (state.theme === 'dark' ? '#08100C' : '#F7F5EE');
 }
 $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); };
 $('#togPh').onclick = () => { state.ph = !state.ph; renderCard(); save(); };
@@ -608,7 +657,258 @@ function updateCountdown() {
 function tick() {
   if (loadedFor !== localDateKey()) loadTimings(false);
   updateCountdown();
+  checkAdhan();
 }
+
+/* ---------- Adhan automatique ---------- */
+/* Ajoutez vos fichiers MP3 (libres de droits) dans le dossier audio/ : sans fichier, le carillon synthétisé prend le relais. */
+const ADHAN_SOURCES = { mecque: 'audio/adhan-mecque.mp3', touba: 'audio/adhan-touba.mp3', muadin: 'audio/adhan-muadin.mp3' };
+let adhanAudio = null;
+let adhanTimer = null;
+
+document.addEventListener('pointerdown', () => { getAudio(); }, { once: true });
+
+function adhanChime() {
+  const ctx = getAudio();
+  if (!ctx) return;
+  const t0 = ctx.currentTime;
+  [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const start = t0 + i * 0.7;
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.35, start + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.2);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + 2.3);
+  });
+}
+function stopAdhan() {
+  clearTimeout(adhanTimer);
+  if (adhanAudio) { adhanAudio.pause(); adhanAudio = null; }
+  $('#adhanStop').hidden = true;
+}
+const ADHAN_EXTENSIONS = ['mp3', 'm4a', 'ogg', 'wav', 'aac', 'opus'];
+const adhanReady = {};
+const adhanProblem = {};
+
+function loadAudio(url) {
+  return new Promise((resolve, reject) => {
+    const audio = new Audio();
+    const timer = setTimeout(() => { cleanup(); reject(new Error('délai dépassé')); }, 15000);
+    function cleanup() { clearTimeout(timer); audio.removeEventListener('error', fail); audio.removeEventListener('loadeddata', ok); }
+    function fail() { cleanup(); reject(new Error('illisible')); }
+    function ok() { cleanup(); resolve(audio); }
+    audio.addEventListener('error', fail);
+    audio.addEventListener('loadeddata', ok);
+    audio.preload = 'auto';
+    audio.src = url;
+    audio.load();
+  });
+}
+/* Cherche le fichier du muezzin (même nom, extensions courantes) et le précharge. */
+async function findAdhan(voice) {
+  const main = ADHAN_SOURCES[voice];
+  const base = main.replace(/\.[a-z0-9]+$/i, '');
+  const urls = [main].concat(ADHAN_EXTENSIONS.map((e) => base + '.' + e).filter((u) => u !== main));
+  let found = false;
+  for (const url of urls) {
+    try {
+      const head = await fetch(url, { method: 'HEAD' });
+      if (!head.ok) continue;
+      found = true;
+      return { audio: await loadAudio(url), found: true };
+    } catch (e) { /* on essaie le suivant */ }
+  }
+  return { audio: null, found: found };
+}
+async function prepareAdhan(voice) {
+  if (voice === 'carillon' || !ADHAN_SOURCES[voice]) return null;
+  if (adhanReady[voice]) return adhanReady[voice];
+  const result = await findAdhan(voice);
+  if (result.audio) { adhanReady[voice] = result.audio; delete adhanProblem[voice]; } else { adhanProblem[voice] = result.found ? 'format illisible' : 'fichier introuvable'; }
+  return adhanReady[voice] || null;
+}
+async function playAdhan(preview) {
+  stopAdhan();
+  const voice = state.adhan.voice;
+  if (voice === 'carillon' || !ADHAN_SOURCES[voice]) { adhanChime(); return; }
+  let audio = adhanReady[voice];
+  if (!audio) { toast('Chargement de l\'Adhan…'); audio = await prepareAdhan(voice); }
+  if (!audio) { toast('Adhan indisponible (' + adhanProblem[voice] + ' : ' + ADHAN_SOURCES[voice] + '). Carillon joué.'); adhanChime(); return; }
+  adhanAudio = audio;
+  audio.currentTime = 0;
+  audio.onended = stopAdhan;
+  try {
+    await audio.play();
+    $('#adhanStop').hidden = false;
+    if (preview) adhanTimer = setTimeout(stopAdhan, 15000);
+  } catch (e) {
+    stopAdhan();
+    if (e && e.name === 'NotAllowedError') toast('Touchez à nouveau pour autoriser le son de l\'Adhan');
+    else { toast('Lecture impossible : carillon joué'); adhanChime(); }
+  }
+}
+function announceAdhan(prayer) {
+  if (state.mosque) {
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    toast('Adhan de ' + prayer.wolof);
+    return;
+  }
+  toast('Adhan de ' + prayer.wolof);
+  playAdhan(false);
+}
+function checkAdhan() {
+  if (!state.adhan.on || !timings) return;
+  const today = localDateKey();
+  Object.keys(state.adhanDone).forEach((k) => { if (k.indexOf(today) !== 0) delete state.adhanDone[k]; });
+  const now = Date.now();
+  PRAYERS.forEach((p) => {
+    const due = prayerDate(timings.times[p.key]).getTime();
+    const id = today + '-' + p.key;
+    if (now >= due && now < due + 60000 && !state.adhanDone[id]) {
+      state.adhanDone[id] = 1;
+      save();
+      announceAdhan(p);
+    }
+  });
+}
+function renderAdhanUi() {
+  if (state.adhan.voice !== 'carillon' && !ADHAN_SOURCES[state.adhan.voice]) { state.adhan.voice = 'mecque'; save(); }
+  $('#adhanOn').checked = state.adhan.on;
+  $('#adhanVoice').value = state.adhan.voice;
+  prepareAdhan(state.adhan.voice);
+}
+function setNomsMode(mode) {
+  state.nomsMode = mode;
+  applyNomsMode();
+  save();
+  updateNomsToggle();
+  renderList();
+  renderCard();
+  fillReminderDuas();
+}
+$('#modeInvocation').onclick = () => setNomsMode('invocation');
+$('#modeRecitation').onclick = () => setNomsMode('recitation');
+
+$('#adhanOn').onchange = (e) => { state.adhan.on = e.target.checked; save(); if (state.adhan.on) { getAudio(); toast('Adhan activé : gardez l\'application ouverte'); } };
+$('#adhanVoice').onchange = (e) => { state.adhan.voice = e.target.value; save(); prepareAdhan(state.adhan.voice); };
+$('#adhanTest').onclick = () => { if (state.mosque) { toast('Mode Mosquée : le son est coupé'); return; } playAdhan(true); };
+$('#adhanStop').onclick = stopAdhan;
+
+/* ---------- Mode Mosquée ---------- */
+function applyMosque() {
+  app.classList.toggle('mosque', state.mosque);
+  $('#mosqueBtn').setAttribute('aria-pressed', state.mosque);
+  applyTheme();
+}
+$('#mosqueBtn').onclick = () => {
+  state.mosque = !state.mosque;
+  if (state.mosque) stopAdhan();
+  applyMosque();
+  save();
+  toast(state.mosque ? 'Mode Mosquée : noir, silence, vibration discrète' : 'Mode Mosquée désactivé');
+};
+
+/* ---------- Boussole Qibla ---------- */
+const KAABA = { lat: 21.4225, lng: 39.8262 };
+let qiblaPosition = null;
+let heading = null;
+let smoothHeading = null;
+let wasAligned = false;
+let sensorListening = false;
+
+function qiblaBearing(lat, lng) {
+  const rad = Math.PI / 180;
+  const phi1 = lat * rad;
+  const phi2 = KAABA.lat * rad;
+  const dLambda = (KAABA.lng - lng) * rad;
+  const y = Math.sin(dLambda) * Math.cos(phi2);
+  const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLambda);
+  return ((Math.atan2(y, x) / rad) + 360) % 360;
+}
+function currentPosition() {
+  if (qiblaPosition) return qiblaPosition;
+  const region = REGIONS[state.region] || REGIONS.Dakar;
+  return { lat: region[0], lng: region[1], label: state.region };
+}
+function renderQibla() {
+  const pos = currentPosition();
+  const qibla = qiblaBearing(pos.lat, pos.lng);
+  const rotation = heading === null ? 0 : -heading;
+  $('#dial').setAttribute('transform', 'rotate(' + rotation.toFixed(1) + ')');
+  $('#kaabaMark').setAttribute('transform', 'rotate(' + qibla.toFixed(1) + ')');
+  const compass = $('#compass');
+  let text = 'Qibla : ' + qibla.toFixed(1) + '° depuis le Nord (sens horaire) · ' + pos.label;
+  let aligned = false;
+  if (heading !== null) {
+    const diff = ((qibla - heading + 540) % 360) - 180;
+    aligned = Math.abs(diff) <= 3;
+    text += ' · Cap : ' + Math.round(heading) + '° · Écart : ' + (diff > 0 ? '+' : '') + Math.round(diff) + '°';
+  } else {
+    text += ' · Mode manuel : placez le Nord vers le haut, puis tournez-vous de ' + qibla.toFixed(1) + '° vers la droite.';
+  }
+  compass.classList.toggle('aligned', aligned);
+  if (aligned && !wasAligned && navigator.vibrate) navigator.vibrate(50);
+  wasAligned = aligned;
+  $('#qiblaInfo').textContent = text;
+}
+function onOrientation(event) {
+  let value = null;
+  if (typeof event.webkitCompassHeading === 'number') value = event.webkitCompassHeading;
+  else if ((event.absolute === true || event.type === 'deviceorientationabsolute') && event.alpha !== null) value = (360 - event.alpha) % 360;
+  if (value === null) return;
+  if (screen.orientation && typeof screen.orientation.angle === 'number') value = (value + screen.orientation.angle) % 360;
+  if (smoothHeading === null) smoothHeading = value;
+  const delta = ((value - smoothHeading + 540) % 360) - 180;
+  smoothHeading = (smoothHeading + delta * 0.25 + 360) % 360;
+  heading = smoothHeading;
+  renderQibla();
+}
+async function startCompass() {
+  if (!('DeviceOrientationEvent' in window)) { toast('Aucun capteur : mode manuel'); return; }
+  try {
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      const answer = await DeviceOrientationEvent.requestPermission();
+      if (answer !== 'granted') { toast('Accès à la boussole refusé'); return; }
+    }
+    if (!sensorListening) {
+      window.addEventListener('deviceorientationabsolute', onOrientation, true);
+      window.addEventListener('deviceorientation', onOrientation, true);
+      sensorListening = true;
+    }
+    setTimeout(() => { if (heading === null) toast('Aucun capteur détecté : mode manuel'); }, 2500);
+  } catch (e) { toast('Boussole indisponible : mode manuel'); }
+}
+function stopCompass() {
+  window.removeEventListener('deviceorientationabsolute', onOrientation, true);
+  window.removeEventListener('deviceorientation', onOrientation, true);
+  sensorListening = false;
+  heading = null;
+  smoothHeading = null;
+  wasAligned = false;
+}
+function openQibla() {
+  $('#qiblaDlg').showModal();
+  renderQibla();
+  startCompass();
+}
+$('#qiblaBtn').onclick = openQibla;
+$('#qiblaOpen').onclick = openQibla;
+$('#qiblaClose').onclick = () => $('#qiblaDlg').close();
+$('#qiblaDlg').addEventListener('close', stopCompass);
+$('#qiblaSensor').onclick = startCompass;
+$('#qiblaGps').onclick = () => {
+  if (!navigator.geolocation) { toast('Position indisponible'); return; }
+  navigator.geolocation.getCurrentPosition(
+    (p) => { qiblaPosition = { lat: p.coords.latitude, lng: p.coords.longitude, label: 'votre position' }; renderQibla(); },
+    () => toast('Position refusée : la région choisie est utilisée'),
+    { enableHighAccuracy: false, timeout: 8000 }
+  );
+};
 
 /* ---------- Rappel de wird après la prière ---------- */
 function showWirdBanner(prayer) {
@@ -778,6 +1078,7 @@ setInterval(tick, 1000);
 setInterval(checkReminder, 30000);
 
 function init() {
+  applyNomsMode();
   applyTheme();
   renderCard();
   renderToolbar();
@@ -791,6 +1092,8 @@ function init() {
   loadTimings(false).then(checkReminder);
   syncPush();
   handleLaunchParams();
+  applyMosque();
+  renderAdhanUi();
 }
 init();
 

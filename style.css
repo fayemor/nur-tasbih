@@ -281,3 +281,48 @@ h1, h2, .counter, .stat b, .list b { font-family: 'Lora', Georgia, 'Times New Ro
 .wird-banner span { flex: 1; }
 .wird-banner .gold-btn { background: #1c1403; color: #F3EFE6; padding: 8px 11px; font-size: 0.74rem; }
 .wird-banner .icon-btn { border-color: rgba(28, 20, 3, 0.35); color: #1c1403; }
+
+/* ---------- V3 : en-tête, Adhan, Qibla, mode Mosquée ---------- */
+.head-tools { display: flex; align-items: center; gap: 6px; }
+.icon-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.adhan-card { display: flex; flex-direction: column; gap: 10px; }
+.adhan-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.adhan-actions .tool[hidden] { display: none; }
+.compass { width: min(300px, 80vw); margin: 4px auto 8px; }
+.compass svg { width: 100%; height: auto; display: block; }
+.compass .ring { fill: var(--surface); stroke: var(--text2); stroke-width: 2; transition: stroke 0.2s, filter 0.2s; }
+.compass .ring.thin { fill: none; stroke: var(--border); stroke-width: 1; }
+.compass .ticks { stroke: var(--text2); stroke-width: 2; }
+.compass .north { fill: #b3402e; }
+.compass .cardinal { fill: var(--text2); font: 600 13px 'DM Sans', sans-serif; }
+.compass .kaaba { fill: var(--text); stroke: var(--accent); stroke-width: 1.5; }
+.compass .kaaba-door { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.compass .qibla-line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 4; }
+.compass .hub { fill: var(--accent); }
+.compass .fixed-mark { fill: var(--text); }
+.compass.aligned .ring { stroke: #D4AF37; stroke-width: 4; filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.7)); }
+.compass.aligned .qibla-line { stroke: #D4AF37; stroke-dasharray: none; stroke-width: 3; }
+.compass.aligned .kaaba { stroke: #D4AF37; stroke-width: 3; }
+.qibla-info { margin: 0 0 8px; text-align: center; font-size: 0.8rem; color: var(--text2); line-height: 1.5; }
+#qiblaDlg .dlg-actions { flex-wrap: wrap; justify-content: center; }
+
+.app.mosque {
+  --page: #000000; --bg: #000000; --surface: #000000; --border: #241603;
+  --text: #a9731a; --text2: #6b4710; --accent: #b57a1a; --gold: #7a4f0e;
+  --glass: rgba(0, 0, 0, 0.9); --shadow: none; --halo: none;
+  background: #000000;
+}
+.app.mosque::after { display: none; }
+.app.mosque .gold-btn, .app.mosque .wird-banner .gold-btn { color: #000000; }
+.app.mosque .bead { filter: brightness(0.5) saturate(0.7) !important; }
+.app.mosque .string { background: #4a3008; }
+.app.mosque .track::before { background: linear-gradient(#000000, transparent); }
+.app.mosque .track::after { background: linear-gradient(transparent, #000000); }
+.app.mosque .compass .north { fill: #7a2a1c; }
+.app.mosque dialog, .app.mosque ~ dialog { background: #000000; }
+
+.noms-toggle { display: flex; flex-direction: column; gap: 6px; font-size: 0.74rem; color: var(--text2); flex-shrink: 0; }
+.noms-toggle[hidden] { display: none; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 9px 8px; font-size: 0.78rem; color: var(--text2); }
+.seg button[aria-pressed="true"] { background: var(--gold); color: #1c1403; font-weight: 700; }
